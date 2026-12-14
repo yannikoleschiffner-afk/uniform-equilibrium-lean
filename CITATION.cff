@@ -1,0 +1,61 @@
+cff-version: 1.2.0
+message: >-
+  If you use this formalization, please cite the paper and the archived
+  release of the code.
+type: software
+title: >-
+  Lean 4 formalization for "Uniform equilibrium in finite stochastic games"
+abstract: >-
+  Lean 4 and Mathlib formalization of the main theorem of the paper "Uniform
+  equilibrium in finite stochastic games" (UE.main and
+  UE.Game.uniform_equilibrium): every finite stochastic game with public
+  states and actions has a uniform equilibrium payoff from every initial
+  state. Statement.lean states the theorem with finite tables and real
+  probabilities and derives it from the library (Paper.uniform). Scripts
+  rebuild the library and replay the proof in the external checker Nanoda.
+authors:
+  - family-names: Schiffner
+    given-names: Yannik Ole
+    affiliation: National University of Singapore
+version: "1"
+date-released: 2026-12-12
+doi: 10.5281/zenodo.25130585
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25130585
+    description: Zenodo record of version 1
+  - type: doi
+    value: 10.5281/zenodo.25130584
+    description: Zenodo concept DOI, which resolves to the latest version
+license: Apache-2.0
+repository-code: "https://github.com/yannikoleschiffner-afk/uniform-equilibrium-lean"
+url: "https://doi.org/10.5281/zenodo.25130585"
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - stochastic games
+  - uniform equilibrium
+references:
+  - type: software
+    title: >-
+      Lean 4 formalization and exact check for "Existence of ε-equilibria in
+      quitting games with any number of players"
+    authors:
+      - family-names: Schiffner
+        given-names: Yannik Ole
+    doi: 10.5281/zenodo.25012846
+    notes: The library QuittingGames is included unchanged from this record.
+preferred-citation:
+  type: article
+  title: Uniform equilibrium in finite stochastic games
+  authors:
+    - family-names: Schiffner
+      given-names: Yannik Ole
+      affiliation: National University of Singapore
+  year: 2026
+  month: 12
+  status: preprint
+  notes: >-
+    Submitted to SSRN as abstract 7816902. Lean 4 formalization:
+    https://doi.org/10.5281/zenodo.25130585

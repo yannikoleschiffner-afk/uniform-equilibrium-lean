@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-367 0 734 1086" width="734" height="1086" role="img" aria-label="Module structure of the Lean library UniformEquilibrium, grouped by section of the paper">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#656c76"/></marker></defs>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" text-anchor="middle">
+<rect x="-359.0" y="8" width="718.0" height="30" rx="6" fill="#151b23" stroke="#3d444d" stroke-dasharray="3 3"/>
+<text x="0.0" y="27.5" font-size="12.5" fill="#9198a1">Mathlib (external, pinned in lean/lake-manifest.json)</text>
+<path d="M 187.0 182.0 C 187.0 195.2 187.0 195.2 187.0 208.5" fill="none" stroke="#656c76" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<path d="M -65.5 110.0 C -65.5 123.2 -121.5 123.2 -121.5 136.5" fill="none" stroke="#656c76" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M -83.8 182.0 C -83.8 195.2 83.8 195.2 83.8 208.5" fill="none" stroke="#656c76" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M -187.0 182.0 C -187.0 195.2 -187.0 195.2 -187.0 208.5" fill="none" stroke="#656c76" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 121.5 254.0 C 121.5 267.2 65.5 267.2 65.5 280.5" fill="none" stroke="#656c76" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M -121.5 254.0 C -121.5 267.2 -65.5 267.2 -65.5 280.5" fill="none" stroke="#656c76" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 0.0 326.0 C 0.0 339.2 0.0 339.2 0.0 352.5" fill="none" stroke="#656c76" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 0.0 398.0 C 0.0 411.2 0.0 411.2 0.0 424.5" fill="none" stroke="#656c76" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 0.0 470.0 C 0.0 483.2 0.0 483.2 0.0 496.5" fill="none" stroke="#656c76" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 0.0 542.0 C 0.0 555.2 0.0 555.2 0.0 568.5" fill="none" stroke="#656c76" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 0.0 614.0 C 0.0 627.2 0.0 627.2 0.0 640.5" fill="none" stroke="#656c76" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M -65.5 686.0 C -65.5 699.2 -121.5 699.2 -121.5 712.5" fill="none" stroke="#656c76" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 65.5 686.0 C 65.5 699.2 121.5 699.2 121.5 712.5" fill="none" stroke="#656c76" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M -121.5 758.0 C -121.5 771.2 -65.5 771.2 -65.5 784.5" fill="none" stroke="#656c76" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 121.5 758.0 C 121.5 771.2 65.5 771.2 65.5 784.5" fill="none" stroke="#656c76" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 0.0 830.0 C 0.0 843.2 0.0 843.2 0.0 856.5" fill="none" stroke="#656c76" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 0.0 902.0 C 0.0 915.2 0.0 915.2 0.0 928.5" fill="none" stroke="#656c76" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 0.0 990.0 C 0.0 1003.2 0.0 1003.2 0.0 1016.5" fill="none" stroke="#656c76" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="-172.0" y="66.0" width="344" height="44" rx="7" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="0.0" y="84.5" font-size="14" fill="#f0f6fc" font-weight="600">§1 Model and statement</text>
+<text x="0.0" y="101.5" font-size="12" fill="#9198a1">6 modules · 510 lines</text>
+<rect x="-359.0" y="138.0" width="344" height="44" rx="7" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="-187.0" y="156.5" font-size="14" fill="#f0f6fc" font-weight="600">§2 Punishments and recurrent play</text>
+<text x="-187.0" y="173.5" font-size="12" fill="#9198a1">20 modules · 3,166 lines</text>
+<rect x="-359.0" y="210.0" width="344" height="44" rx="7" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="-187.0" y="228.5" font-size="14" fill="#f0f6fc" font-weight="600">§3 A potential on continuation payoffs</text>
+<text x="-187.0" y="245.5" font-size="12" fill="#9198a1">10 modules · 1,528 lines</text>
+<rect x="-172.0" y="354.0" width="344" height="44" rx="7" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="0.0" y="372.5" font-size="14" fill="#f0f6fc" font-weight="600">§4 Departures from a set of states</text>
+<text x="0.0" y="389.5" font-size="12" fill="#9198a1">8 modules · 1,150 lines</text>
+<rect x="-172.0" y="282.0" width="344" height="44" rx="7" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="0.0" y="300.5" font-size="14" fill="#f0f6fc" font-weight="600">§5 Geometry of the continuation sets</text>
+<text x="0.0" y="317.5" font-size="12" fill="#9198a1">12 modules · 1,995 lines</text>
+<rect x="-172.0" y="498.0" width="344" height="44" rx="7" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="0.0" y="516.5" font-size="14" fill="#f0f6fc" font-weight="600">§6 Ordinary equilibria at a binary merger</text>
+<text x="0.0" y="533.5" font-size="12" fill="#9198a1">11 modules · 1,224 lines</text>
+<rect x="15.0" y="210.0" width="344" height="44" rx="7" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="187.0" y="228.5" font-size="14" fill="#f0f6fc" font-weight="600">§7 Equilibrium index</text>
+<text x="187.0" y="245.5" font-size="12" fill="#9198a1">9 modules · 1,228 lines</text>
+<rect x="-172.0" y="570.0" width="344" height="44" rx="7" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="0.0" y="588.5" font-size="14" fill="#f0f6fc" font-weight="600">§7 Index allocations</text>
+<text x="0.0" y="605.5" font-size="12" fill="#9198a1">20 modules · 2,827 lines</text>
+<rect x="-172.0" y="786.0" width="344" height="44" rx="7" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="0.0" y="804.5" font-size="14" fill="#f0f6fc" font-weight="600">§8 Persistence of deterministic rows</text>
+<text x="0.0" y="821.5" font-size="12" fill="#9198a1">26 modules · 2,441 lines</text>
+<rect x="-172.0" y="642.0" width="344" height="44" rx="7" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="0.0" y="660.5" font-size="14" fill="#f0f6fc" font-weight="600">§9 Weighted tests for exits</text>
+<text x="0.0" y="677.5" font-size="12" fill="#9198a1">61 modules · 7,131 lines</text>
+<rect x="-172.0" y="858.0" width="344" height="44" rx="7" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="0.0" y="876.5" font-size="14" fill="#f0f6fc" font-weight="600">§10 Continuation of the weighted tests</text>
+<text x="0.0" y="893.5" font-size="12" fill="#9198a1">10 modules · 1,014 lines</text>
+<rect x="-359.0" y="714.0" width="344" height="44" rx="7" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="-187.0" y="732.5" font-size="14" fill="#f0f6fc" font-weight="600">§11 Weighted obstructions at a birth</text>
+<text x="-187.0" y="749.5" font-size="12" fill="#9198a1">8 modules · 1,118 lines</text>
+<rect x="15.0" y="714.0" width="344" height="44" rx="7" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="187.0" y="732.5" font-size="14" fill="#f0f6fc" font-weight="600">§12 Counting equilibria at a merger</text>
+<text x="187.0" y="749.5" font-size="12" fill="#9198a1">19 modules · 2,401 lines</text>
+<rect x="-172.0" y="426.0" width="344" height="44" rx="7" fill="#151b23" stroke="#3d444d" stroke-width="1"/>
+<text x="0.0" y="444.5" font-size="14" fill="#f0f6fc" font-weight="600">§13 From weighted scores to an occupation</text>
+<text x="0.0" y="461.5" font-size="12" fill="#9198a1">19 modules · 2,252 lines</text>
+<rect x="-172.0" y="930.0" width="344" height="60" rx="7" fill="#0d2240" stroke="#4493f8" stroke-width="1.6"/>
+<text x="0.0" y="947.0" font-size="14" fill="#f0f6fc" font-weight="600">§14 Proof of Theorem 1.1</text>
+<text x="0.0" y="964.0" font-size="12" fill="#9198a1">2 modules · 212 lines</text>
+<text x="0.0" y="981.0" font-size="12" fill="#4493f8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">UE.main · UE.Game.uniform_equilibrium</text>
+<rect x="15.0" y="138.0" width="344" height="44" rx="7" fill="#151b23" stroke="#3d444d" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="187.0" y="156.5" font-size="14" fill="#f0f6fc" font-weight="600">QuittingGames, reused unchanged</text>
+<text x="187.0" y="173.5" font-size="12" fill="#9198a1">4 of its 13 modules · 836 lines · degree theory</text>
+<rect x="-172.0" y="1018.0" width="344" height="60" rx="7" fill="#151b23" stroke="#4493f8" stroke-width="1.6"/>
+<text x="0.0" y="1035.0" font-size="14" fill="#f0f6fc" font-weight="600">uniform-equilibrium/Statement.lean</text>
+<text x="0.0" y="1052.0" font-size="12" fill="#9198a1">Theorem 1.1 with finite tables · 118 lines</text>
+<text x="0.0" y="1069.0" font-size="12" fill="#4493f8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace">Paper.uniform</text>
+</g></svg>

@@ -3,3 +3,11 @@ build/
 __pycache__/
 *.olean
 *.ilean
+
+# Logs and temporary folders written by the scripts in uniform-equilibrium/
+uniform-equilibrium/lean-build.txt
+uniform-equilibrium/lean-replay.txt
+uniform-equilibrium/lean-statements.txt
+uniform-equilibrium/lean-isolated.txt
+uniform-equilibrium/statement-replay.txt
+uniform-equilibrium/isolated-*/

@@ -1,0 +1,3 @@
+# Store and check out every text file with LF line endings, on every platform.
+# The Zenodo archive (version 1) has CRLF in some files; Lean reads both alike.
+* text=auto eol=lf

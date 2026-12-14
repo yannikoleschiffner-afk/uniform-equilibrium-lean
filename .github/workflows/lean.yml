@@ -1,0 +1,73 @@
+# Rebuild the proof on GitHub's machines and print the axioms of its endpoints.
+# The commands are those of the section "Lean" in README.md.
+name: Lean proof check
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Build UniformEquilibrium and check Theorem 1.1
+    runs-on: ubuntu-latest
+    # Mathlib comes from its build cache; the 246 local modules are compiled here.
+    timeout-minutes: 300
+    defaults:
+      run:
+        shell: bash  # bash --noprofile --norc -eo pipefail
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Scan the Lean sources for placeholders and axiom declarations
+        run: |
+          set +e
+          grep -rnE --include='*.lean' \
+            '\b(sorry|sorryAx|admit|native_decide)\b|^[[:space:]]*axiom[[:space:]]' \
+            lean uniform-equilibrium
+          status=$?
+          set -e
+          if [ "$status" -ne 1 ]; then
+            echo "::error::Found a placeholder or an axiom declaration (grep exit status $status)"
+            exit 1
+          fi
+          echo "No sorry, admit, native_decide or axiom declaration in lean/ or uniform-equilibrium/."
+
+      # The Lake package lives in lean/. Its default target is QuittingGames,
+      # so the library UniformEquilibrium is named explicitly.
+      - name: Build the library UniformEquilibrium
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          build: true
+          build-args: UniformEquilibrium
+          test: false
+          lint: false
+          use-mathlib-cache: true
+
+      - name: Check Theorem 1.1 (uniform-equilibrium/Statement.lean)
+        working-directory: lean
+        run: |
+          lake env lean ../uniform-equilibrium/Statement.lean | tee statement.log
+          expected="'Paper.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          grep -Fxq "$expected" statement.log
+          {
+            echo "### Theorem 1.1"
+            echo
+            echo '```'
+            echo "$expected"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check the axioms of the 84 selected theorems (verify-lean.py)
+        run: python3 uniform-equilibrium/verify-lean.py
