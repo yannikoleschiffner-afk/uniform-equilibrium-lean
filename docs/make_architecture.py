@@ -24,7 +24,7 @@ from one box to another means that a module of the second imports a module of
 the first; arrows implied by a longer path are omitted (transitive reduction).
 Each box shows its number of modules and lines. Lines are counted as in
 `wc -l`. Section numbers and titles are those of the version of the paper
-submitted to SSRN on 12 December 2026, except that Section 1 (Introduction) is
+dated 12 December 2026, except that Section 1 (Introduction) is
 labelled by its content and the two parts of Section 7 ("Index allocations and
 the choice of components") by theirs.
 """

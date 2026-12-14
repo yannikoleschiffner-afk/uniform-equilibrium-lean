@@ -20,7 +20,7 @@ Supplementary material for the paper **Uniform equilibrium in finite stochastic 
 Lean 4 formalization of its main theorem, and scripts that replay the proof in an external checker.
 
 - Archived release: https://doi.org/10.5281/zenodo.25130585 (Zenodo, version 1, 12 December 2026).
-- Paper: preprint, submitted to SSRN on 12 December 2026 as abstract 7816902 (https://ssrn.com/abstract=7816902).
+- Paper: preprint, 12 December 2026.
 - Code license: Apache-2.0.
 
 ## The theorem
@@ -169,7 +169,7 @@ compiles with 7 parallel workers by default; on a machine with less memory pass 
 ## From the paper to the modules
 
 Modules are files in `lean/UniformEquilibrium` with the extension `.lean`. Section numbers refer to the version of the
-paper submitted to SSRN on 12 December 2026. Section 15 of that version says where the formal proof takes a
+paper dated 12 December 2026. Section 15 of that version says where the formal proof takes a
 different route from the written one.
 
 | Section of the paper | Modules |
@@ -212,9 +212,3 @@ under "Cite this repository". For the archived code:
   url       = {https://doi.org/10.5281/zenodo.25130585}
 }
 ```
-
-## Use of AI tools
-
-The paper states: "We chose the problem, directed the work and set the rules for checking it. AI systems helped find
-and check the proof and helped write the Lean formalization, the verification scripts and the text." The formal proof
-in this repository is checked by Lean's kernel, and the scripts above replay it in Nanoda.
