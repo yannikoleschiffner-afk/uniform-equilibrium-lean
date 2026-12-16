@@ -43,7 +43,7 @@ theorem advance (ne : C.Nonempty) (hr : r ∈ Set.Ico a₁ b)
     have up := h.forward strong (fun s hs => R₀.closure_part hr (h.reg.unsolved s hs))
     filter_upwards [self_mem_nhdsWithin,up] with t ht hu β hm
     obtain ⟨γ,hγ⟩ := hu (R₀.levels t) (R₀.tuple (hr.1.trans (le_of_lt ht)))
-      (R₀.mono hr.1 (le_of_lt ht))
+      (R₀.mono (le_of_lt ht))
     obtain ⟨s,hs⟩ := ne
     rw [(hm s hs).1.unique (hγ.minima s hs)]
     exact hγ

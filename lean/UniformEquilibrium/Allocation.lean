@@ -153,8 +153,6 @@ def Tuple (D : G.Data) (η : ℝ) (V : S → (I → ℝ) → ℝ) (a : ℝ)
 
 namespace Tuple
 
-
-
 omit [∀ s i, Nonempty (A s i)] in
 theorem nonempty (h : D.Tuple η V a U) (t : S) : (U t).Nonempty := by
   by_cases ht : G.Statewise t
@@ -204,11 +202,6 @@ theorem N_eq (h : D.Tuple η V a U) (H : G.Landscape D η c V)
   allocation_constant h.preconnected (H.potential.smooth s).continuous ((h s).2 hs)
     (fun _ hw => h.outputs H ha (fun t => hw t (Set.mem_univ _)) s)
     (fun t _ => h.pick_mem t) (fun t _ => hu t)
-
-theorem isolated (h : D.Tuple η V a U) (H : G.Landscape D η c V)
-    (ha : 0 < a) (hu : ∀ t, u t ∈ U t) (hs : ¬ G.Statewise s) :
-    Isolated (G.ordinary s u) (G.selected s u (U s)) :=
-  isolated_selected (H.potential.smooth s).continuous ((h s).2 hs) (h.outputs H ha hu s)
 
 #print axioms N_eq
 #print axioms allocation_stable

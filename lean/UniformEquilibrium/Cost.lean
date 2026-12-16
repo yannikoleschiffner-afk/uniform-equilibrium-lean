@@ -80,10 +80,9 @@ theorem cost_lipschitz (η : ℝ) (s : S) : LipschitzWith 1 (G.cost η s) := by
   rw [dist_comm] at h
   exact abs_le.mpr ⟨by linarith only [h], by linarith only [G.cost_dist η s v u]⟩
 
-theorem cost_le_one (η : ℝ) (s : S) (u : I → ℝ) : G.cost η s u ≤ 1 :=
-  HasCost.bound ⟨zero_le_one, fun _ h h' => (not_lt.mpr h' h).elim⟩
-
 variable [Nonempty I]
+
+omit [DecidableEq I] [∀ s i, Fintype (A s i)] in
 theorem err_mono : Monotone G.err := by
   have hi : 0 ≤ (Fintype.card I : ℝ) - 1 := sub_nonneg.mpr (by
     exact_mod_cast Fintype.card_pos (α := I))

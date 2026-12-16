@@ -65,15 +65,11 @@ theorem sites_exists (land : Landscape D η c V) (tu : D.Tuple η V b U)
 
 theorem sites_limit {T : Type*} {f : Filter T} [NeBot f] {r : T → ℝ} {β : T → I → ℝ}
     {W : T → S → Set (I → ℝ)} {y : T → I → I → ℝ}
-    (land : Landscape D η c V) (hne : C.Nonempty) (_live : ∀ s ∈ C, ¬ G.Statewise s)
+    (land : Landscape D η c V) (hne : C.Nonempty)
     (hm : ∀ s ∈ C, Minima (U s) α)
-    (_same : ∀ s ∈ C, ∀ t ∈ C, U s = U t) (_sup : L.Supported)
     (h : ∀ s ∈ C, Approaches (fun n => W n s) f (U s)) (hr : Tendsto r f (𝓝 b))
-    (_tu' : ∀ᶠ n in f, D.Tuple η V (r n) (W n))
     (hm' : ∀ᶠ n in f, ∀ s ∈ C, Minima (W n s) (β n))
-    (_same' : ∀ᶠ n in f, ∀ s ∈ C, ∀ t ∈ C, W n s = W n t)
-    (pts : ∀ᶠ n in f, Sites D η V (r n) (W n) (β n) C L (y n))
-    (_cov : ∀ᶠ n in f, L.Covered D.m η (β n) C) :
+    (pts : ∀ᶠ n in f, Sites D η V (r n) (W n) (β n) C L (y n)) :
     ∃ g ≤ f, NeBot g ∧ ∃ z, Tendsto y g (𝓝 z) ∧ Sites D η V b U α C L z := by
   obtain ⟨s₀,hs₀⟩ := hne
   let R := Set.univ.pi (fun _ : I => insert (0 : I → ℝ) (Set.Icc (D.lo η s₀) (G.high s₀)))

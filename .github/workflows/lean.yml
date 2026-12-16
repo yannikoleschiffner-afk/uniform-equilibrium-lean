@@ -20,7 +20,7 @@ jobs:
   check:
     name: Build UniformEquilibrium and check Theorem 1.1
     runs-on: ubuntu-latest
-    # Mathlib comes from its build cache; the 246 local modules are compiled here.
+    # Mathlib comes from its build cache; the 244 local files are compiled here.
     timeout-minutes: 300
     defaults:
       run:
@@ -42,8 +42,7 @@ jobs:
           fi
           echo "No sorry, admit, native_decide or axiom declaration in lean/ or uniform-equilibrium/."
 
-      # The Lake package lives in lean/. Its default target is QuittingGames,
-      # so the library UniformEquilibrium is named explicitly.
+      # The Lake package lives in lean/.
       - name: Build the library UniformEquilibrium
         uses: leanprover/lean-action@v1
         with:

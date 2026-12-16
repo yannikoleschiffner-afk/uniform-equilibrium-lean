@@ -32,10 +32,6 @@ theorem minima (hs : ¬ G.Statewise s) (hr : a ≤ r) :
 theorem coord_eq (hs : ¬ G.Statewise s) (hr : a ≤ r) (hm : Minima (R.levels r s) α) :
     R.coord s r = α := (R.minima hs hr).unique hm
 
-theorem coord_mono (hs : ¬ G.Statewise s) (hr : a ≤ r) (hq : r ≤ q) :
-    R.coord s q ≤ R.coord s r :=
-  (R.minima hs (hr.trans hq)).le (R.minima hs hr) (R.mono hr hq s)
-
 theorem approach_left (hs : ¬ G.Statewise s) (hr : a < r) :
     Approaches (fun q => R.levels q s) (𝓝[<] r) (R.levels r s) := by
   refine approaches_below (R.land.potential.smooth s).continuous ((R.tuple hr.le s).2 hs)
@@ -74,7 +70,7 @@ theorem floor_eq (hs : ¬ G.Statewise s) (hr : r ∈ Ico a b)
     rw [hm.unique hn]
   exact R.land.generic.minima_floor_iff R.land.potential.smooth h
     (fun q hq => R.gap q ⟨hq.1,hq.2.trans_lt hr.2⟩)
-    ((R.tuple le_rfl s).2 hs) ((R.tuple h.le s).2 hs) (R.mono le_rfl h.le s) hm hn i
+    ((R.tuple le_rfl s).2 hs) ((R.tuple h.le s).2 hs) (R.mono h.le s) hm hn i
 
 theorem uniform_floors (hs : ∀ s ∈ C, ¬ G.Statewise s) (hr : r ∈ Ico a b)
     (hm : R.Common C a α) (hf : Floors D η C α) (hn : R.Common C r β) :
@@ -129,7 +125,7 @@ theorem common_limit (hs : ∀ s ∈ C, ¬ G.Statewise s) (hr : a < r)
     obtain ⟨q,hq,⟨β,hβ⟩,hy'⟩ := ((show ∀ᶠ q in 𝓝[<] r, q ∈ Ioo a r from
       Ioo_mem_nhdsLT hr).and (h.and ((R.approach_left (hs j hj) hr).inner y hy))).exists
     rw [(hβ j hj).2 k hk] at hy'
-    exact R.mono hq.1.le hq.2.le k hy'
+    exact R.mono hq.2.le k hy'
   have eq (j : S) (hj : j ∈ C) : R.levels r j = R.levels r t :=
     Set.Subset.antisymm (sub _ hj _ ht) (sub _ ht _ hj)
   intro j hj

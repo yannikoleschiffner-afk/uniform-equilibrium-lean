@@ -29,16 +29,13 @@ theorem Scheme.Rate.relax (h : L.Rate G D.m η α C k g) (le : a₀ ≤ g)
     le_trans (by unfold outside; split <;> norm_num) (ok.ray k t).1
   exact (h s hs x hx d hz).trans (mul_le_mul_of_nonneg_right (neg_le_neg le) hn)
 
+omit [∀ s i, Nonempty (A s i)] in
 theorem Scheme.Ready.relax (h : L.Ready G D.m η α C g)
     (hp : 0 < a₀) (le : a₀ ≤ g) : L.Ready G D.m η α C a₀ :=
   { h with rates := fun k => (h.rates k).relax le h.toCorrect, gap := hp }
 
 theorem File.State.relax (h : P.State D η U α C v g)
     (hp : 0 < a₀) (le : a₀ ≤ g) : P.State D η U α C v a₀ :=
-  { h with ready := h.ready.relax hp le }
-
-theorem File.Present.relax (h : P.Present D η V b U α C v g)
-    (hp : 0 < a₀) (le : a₀ ≤ g) : P.Present D η V b U α C v a₀ :=
   { h with ready := h.ready.relax hp le }
 
 omit [∀ s i, Nonempty (A s i)] in

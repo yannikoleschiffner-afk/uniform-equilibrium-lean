@@ -1,7 +1,7 @@
 import UniformEquilibrium.BasicImports
 import UniformEquilibrium.Switching
 
-/-! Incoming §3 and Guardian §6.2. Low restrictions may omit actions.
+/-! Restricted rows (Section 7 of the paper). Low restrictions may omit actions.
 The graph is drawn only using the intersection of retained actions. -/
 noncomputable section
 namespace UE.Switching

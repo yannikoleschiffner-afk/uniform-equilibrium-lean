@@ -71,20 +71,6 @@ def expect : Tree I X → I → (List X → Law X) → (List X → ℝ) → ℝ
 
 variable (T : Tree I X) (i : I) (τ : List X → Law X)
 
-/-- Reproduce each prescribed draw. The fallback is only read past a leaf. -/
-def follow (fallback : Law X) : Tree I X → List X → Law X
-  | .leaf _, _ => fallback
-  | .node _ μ _, [] => μ
-  | .node _ _ t, x :: xs => (t x).follow fallback xs
-
-theorem prescribed_event (fallback : Law X) :
-    T.expect i (T.follow fallback) (fun xs => if T.event xs then 1 else 0) = T.prob := by
-  induction T with
-  | leaf => rfl
-  | node o μ t ih =>
-    simp only [expect, draw, follow, ite_self, event, prob]
-    exact sum_congr rfl fun x _ => congrArg (μ.mass x * ·) (ih x)
-
 theorem expect_const (c : ℝ) : T.expect i τ (fun _ => c) = c := by
   induction T generalizing τ with
   | leaf => rfl
@@ -325,23 +311,10 @@ theorem exists_selector :
         ≤ Real.sqrt (((Fintype.card I : ℝ) - 1) * T.prob) :=
   ⟨T.select, fun j σ => T.identification j σ⟩
 
-/-- In a continuation-payoff comparison, a bound `B` on the extra loss
-from an erroneous selection costs at most `B * √((n - 1) * p)` in expectation. -/
-theorem continuation_bound {reward cap : List X → ℝ} {e B : ℝ} (hB : 0 ≤ B)
-    (h : ∀ xs, T.possible i xs → reward xs ≤ cap xs + e + B * T.miss i xs) :
-    T.expect i τ reward ≤ T.expect i τ cap + e +
-      B * Real.sqrt (((Fintype.card I : ℝ) - 1) * T.prob) := by
-  have h' := T.expect_mono i τ (f := reward)
-    (g := fun xs => cap xs + e + B * T.miss i xs) h
-  rw [expect_add, expect_add, expect_const, expect_mul] at h'
-  exact h'.trans (add_le_add_right (mul_le_mul_of_nonneg_left (T.identification i τ) hB) _)
-
-#print axioms prescribed_event
 #print axioms score_mean
 #print axioms telescope
 #print axioms identification
 #print axioms exists_selector
-#print axioms continuation_bound
 
 end Tree
 

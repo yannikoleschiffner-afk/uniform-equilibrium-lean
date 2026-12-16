@@ -1,4 +1,5 @@
-import UniformEquilibrium.MorseLimits
+import UniformEquilibrium.MorseContinuation
+import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 /-!
 Coordinate minima at a strict component's boundary control all directional
@@ -207,30 +208,6 @@ theorem Facing.critical (h : Facing V lo hi i x) (hi' : x i = lo i) :
   exact le_antisymm (h.down j hb.1)
     (h.up j (by rintro rfl; exact hb.1.ne hi'.symm) hb.2)
 
-/-- A floor first reached at a pending height would give a critical
-label on a closed face. Genericity forces this label to be the pending
-point where a strictly positive inward derivative excludes first contact. -/
-theorem Generic.no_first (hg : Generic W l u)
-    (hbox : ∀ j, l s j < u s j) (hy : y ∈ peaks (W s) (l s) (u s) a)
-    (h : Facing (W s) (l s) (u s) i x) (he : W s x = a) : l s i < x i := by
-  refine lt_of_le_of_ne (h.box.1 i) ?_
-  intro eq
-  have hxy := hg.unique s s _ _ _ _ x y (h.critical eq.symm) (hy.2.2.critical hy.1)
-    (he.trans hy.2.1.symm)
-  subst y
-  exact ((hg.normal_signs hbox hy.1 hy.2.2 i).1 eq.symm).not_ge h.owner
-
-theorem Generic.floor_reached (hg : Generic W l u) (hv : ContDiff ℝ ∞ (W s))
-    (hbox : ∀ j, l s j < u s j) (hy : y ∈ peaks (W s) (l s) (u s) a)
-    (hc : C ∈ parts (below (W s) (l s) (u s) a)) (hx : x ∈ closure C)
-    (hi' : x i = l s i) : ∃ z ∈ C, z i = l s i := by
-  by_contra! h
-  have hs : ∀ z ∈ C, x i < z i := fun z hz =>
-    hi'.trans_lt (lt_of_le_of_ne ((part_subset hc hz).1.1 i) (h z hz).symm)
-  exact (hg.no_first hbox hy (facing hv hc hx hs)
-    (contact_height hv.continuous hc hx hs)).ne hi'.symm
-
 #print axioms contact_deriv
 #print axioms Minima.contact
-#print axioms Generic.floor_reached
 end UE.Morse

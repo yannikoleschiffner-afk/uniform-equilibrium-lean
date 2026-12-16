@@ -104,9 +104,5 @@ theorem layer (he : 0 < η) : Layer G D.m (ceiling α η) C J := by
   exact ⟨P.bound,P.unique s hs M hM,fun _ ha _ ht => P.stay hs hM ha ht,
     x,hx.1,(P.tests s hs M hM x hx).outside he P.bound⟩
 
-theorem region (land : Landscape D η b V) : Region D η b V C α :=
-  (P.layer land.small.1).region land P.active (fun _ hs => P.box hs) P.connect
-
-#print axioms region
 end Certificate
 end UE.Game.Guardian

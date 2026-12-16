@@ -33,7 +33,7 @@ theorem shift (hr : a ≤ r) (h : R.Common C r β) (hs : s ∈ C)
     (hx : Allowed G D.m (ceiling β η) s M x) :
     Allowed G D.m (ceiling α η) s M x := by
   refine hx.move fun k hk => ?_
-  have hsub := R.mono le_rfl hr s
+  have hsub := R.mono hr s
   rw [R.left] at hsub
   have cmp := (h s hs).1.le (P.minima s hs) hsub k
   have lo := (P.box_at R hr h _ hs k).1
@@ -72,7 +72,7 @@ theorem restore (hr : r ∈ Set.Ioc a b) (h : R.Common C r β)
     (start : Fixed D η U α C J F α) (fixed : ClosedTests D η U α C J F β) :
     Fixed D η U β C J F β := by
   have reg := P.weak_region R hr.1.le h fixed
-  have sub := R.mono le_rfl hr.1.le
+  have sub := R.mono hr.1.le
   rw [R.left] at sub
   intro s hs M hM i d hd
   obtain ⟨hu,hh⟩ := fixed s hs M hM i d hd

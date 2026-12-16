@@ -39,7 +39,7 @@ theorem Stays.minimal (h : G.Stays C x) (hJ : ¬ G.Stays C (force x a J)) :
   obtain ⟨hk, out⟩ := mem_filter.mp hK
   have sub := mem_powerset.mp hk
   obtain ⟨q, π, pq, ex⟩ := exit_of_not_stays out
-  have ne : K.Nonempty := nonempty_iff_ne_empty.mpr fun eq => out (eq.symm ▸ h.force_empty a)
+  have ne : K.Nonempty := nonempty_of_ne_empty fun eq => out (eq.symm ▸ h.force_empty a)
   refine ⟨K, sub, q, π, ne, pq, ex, ?_⟩
   intro M ht
   by_contra he'

@@ -1,7 +1,7 @@
 import Mathlib
 
 /-! Finite-dimensional Heinz formula for products. Adapted from
-`QuittingGames/Brouwer/Core.lean`. Here the domain need not be a single
+`BrouwerCore.lean`. Here the domain need not be a single
 coordinate space. Any smooth density vanishing outside the half-unit
 ball is allowed. This permits tensor products of the original bumps. -/
 open MeasureTheory Set Filter Topology Metric
@@ -33,9 +33,6 @@ def vol : E [⋀^Fin (Module.finrank ℝ E)]→L[ℝ] ℝ :=
       refine Continuous.matrix_det (continuous_pi fun i => continuous_pi fun j => ?_)
       exact ((Module.finBasis ℝ E).coord i).continuous_of_finiteDimensional.comp
         (continuous_apply j) }
-
-lemma vol_apply (v : Fin (Module.finrank ℝ E) → E) :
-    vol E v = (Module.finBasis ℝ E).det v := rfl
 
 lemma vol_comp (L : E →L[ℝ] E) :
     vol E (fun k => L (Module.finBasis ℝ E k)) = L.det := by

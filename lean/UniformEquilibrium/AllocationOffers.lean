@@ -56,16 +56,16 @@ theorem overlap (pair : O.Pairing) (yr : Y ⊆ R) (xy : X ⊆ Y)
   obtain ⟨s,hs,hsmall⟩ := pair yr xy ey ky C hc hb
   exact ⟨s,hc hs,hsmall⟩
 
-abbrev Tag (A : S → I → Type) [∀ s i, Fintype (A s i)] := Σ s, ∀ i, Finset (A s i)
+abbrev Tag (A : S → I → Type) := Σ s, ∀ i, Finset (A s i)
 
 def tag (s : S) (J : Finset (∀ i, Finset (A s i))) : Finset (Tag A) :=
   J.image (Sigma.mk s)
 
-omit [DecidableEq I] [Fintype S] [∀ s i, Nonempty (A s i)] in
+omit [DecidableEq I] [Fintype S] [∀ s i, Fintype (A s i)] [∀ s i, Nonempty (A s i)] in
 theorem card_tag (s : S) (J : Finset (∀ i, Finset (A s i))) : (tag s J).card = J.card :=
   card_image_of_injective _ fun _ _ he => eq_of_heq (Sigma.mk.inj he).2
 
-omit [DecidableEq I] [Fintype S] [∀ s i, Nonempty (A s i)] in
+omit [DecidableEq I] [Fintype S] [∀ s i, Fintype (A s i)] [∀ s i, Nonempty (A s i)] in
 theorem tag_inter (s : S) (J M : Finset (∀ i, Finset (A s i))) :
     tag s J ∩ tag s M = tag s (J ∩ M) := by
   exact (Finset.image_inter _ _ (fun _ _ he => eq_of_heq (Sigma.mk.inj he).2)).symm

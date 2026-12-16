@@ -45,7 +45,7 @@ references:
       - family-names: Schiffner
         given-names: Yannik Ole
     doi: 10.5281/zenodo.25012846
-    notes: The library QuittingGames is included unchanged from this record.
+    notes: The construction of the Brouwer degree is taken from this record.
 preferred-citation:
   type: article
   title: Uniform equilibrium in finite stochastic games

@@ -41,7 +41,7 @@ structure Sources (D : G.Data) (η c : ℝ) (V : S → (I → ℝ) → ℝ)
       (∀ s ∉ H, U s = closure (W s)) → E.Protected (Arr a) H W
   nonempty : ∀ {a Y C}, Arr a Y C → C.Nonempty
   common : ∀ {a Y C}, Arr a Y C → ∀ s ∈ C, ∀ t ∈ C, Y s = Y t
-  arrival : ∀ {a U n w H u W} (F : Phase D η c V a U n w H u W)
+  arrival : ∀ {a U n w H u W} (_F : Phase D η c V a U n w H u W)
     {Y C} (h : Completion D η V a U H W Y), (∀ s, ¬ G.Statewise s → 0 < h.tuple.N s) →
       C ⊆ H → Arr a Y C → HasIncoming D η V a Y C
 

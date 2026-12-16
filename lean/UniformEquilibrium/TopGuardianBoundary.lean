@@ -36,9 +36,7 @@ theorem Bad.common (h : Bad D η V a Y K) : ∀ s ∈ K, ∀ t ∈ K, Y s = Y t 
   exact P.common
 
 theorem high [Nonempty I] (land : Landscape D η c V)
-    (_hb : 0 < b) (_hn : b ∉ heights V (D.lo η) G.high) (hw : D.Tuple η V b W)
-    (box : ∀ s, ¬ G.Statewise s → W s = D.box η s)
-    (_hi : ∀ s, ¬ G.Statewise s → hw.N s = 1) (K : Finset S) : ¬ Reg D η V b W K := by
+    (box : ∀ s, ¬ G.Statewise s → W s = D.box η s) (K : Finset S) : ¬ Reg D η V b W K := by
   rintro ⟨_,_,_,P,_⟩
   exact P.top land.small.1 (fun s hs => box s (P.active s hs))
 

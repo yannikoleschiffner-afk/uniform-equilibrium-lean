@@ -93,19 +93,6 @@ theorem Facing.weights_le_deriv (h : Facing V lo hi i x) (hl : lo ≤ α)
   rw [weights, ite_eq_right hj]
   exact retain (hl j) (ha j) (h.box.2 j) (hr j) (h.up j hj) (h.down j)
 
-theorem Facing.nonnegative (h : Facing V lo hi i x) (hr : R ≤ hi)
-    (he : R i = x i) (hl : ∀ j, j ≠ i → x j = lo j → x j ≤ R j) :
-    0 ≤ fderiv ℝ V x (R-x) := by
-  refine le_trans ?_ (h.weights_le_deriv h.box.1 le_rfl hr rfl he 0)
-  apply Finset.sum_nonneg
-  intro j _
-  by_cases hj : j = i
-  · subst j
-    simp
-  rcases (h.box.1 j).eq_or_lt with he | hlt
-  · exact mul_nonneg (weights_nonneg (seed := 0) V x i le_rfl j) (sub_nonneg.mpr (hl j hj he.symm))
-  rw [h.weight_zero hj hlt,zero_mul]
-
 omit [Fintype I] in
 theorem seedWeights_congr {F : (I → ℝ) → ℝ} (h : V =ᶠ[𝓝 x] F) :
     seedWeights V x = seedWeights F x := by
@@ -155,20 +142,7 @@ theorem facing_limit (hv : ContDiff ℝ ∞ V) (hz : Tendsto z f (𝓝 x))
   filter_upwards [h, (hx j).eventually (eventually_gt_nhds hl)] with n hn hn'
   exact hn.down j hn'
 
-/-- Simultaneous new lower contacts do not contribute off-diagonal
-weights to each other's incoming tests. -/
-theorem incoming_zero (hv : ContDiff ℝ ∞ V) (hz : Tendsto z f (𝓝 x))
-    (h : ∀ᶠ n in f, Facing V lo hi i (z n)) (hj : j ≠ i)
-    (hl : ∀ᶠ n in f, lo j < z n j) (seed : E) : weights V x i seed j = 0 := by
-  have hc : Continuous (fun y => weights V y i seed j) :=
-    (continuous_apply j).comp (continuous_weights hv i seed)
-  refine tendsto_nhds_unique ((hc.tendsto x).comp hz) (tendsto_const_nhds.congr' ?_)
-  filter_upwards [h,hl] with n hn hn'
-  exact (hn.weight_zero hj hn' seed).symm
-
 #print axioms Stationary.seed_le_deriv
 #print axioms Facing.weights_le_deriv
-#print axioms Facing.nonnegative
 #print axioms facing_limit
-#print axioms incoming_zero
 end UE.Morse

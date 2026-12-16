@@ -1,6 +1,6 @@
 import UniformEquilibrium.Discounted
 
-/-! Arithmetic of the discount schedule in weighted exits §1.
+/-! Arithmetic of the discount schedule (Section 2 of the paper).
 
 Scale the running balance by the largest possible one-stage increment.
 A step then crosses at most one integer, and the primitive of the

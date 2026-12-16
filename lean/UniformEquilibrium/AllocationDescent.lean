@@ -1,9 +1,7 @@
 import UniformEquilibrium.AllocationPlan
 
 /-! Finite descent at one simultaneous event. The induction allows an
-additional predicate of the pending set and the frozen components.
-With the trivial predicate it gives unconditional descent for the indices,
-or identifies an actual birth block. -/
+additional predicate of the pending set and the frozen components. -/
 noncomputable section
 namespace UE.Game
 open Filter Topology Discounted Index Occupation Morse
@@ -63,19 +61,6 @@ theorem descend_with (E : Event D η c V a U n) (rules : E.Rules Good) : E.Outco
     obtain ⟨hw,sub,pos⟩ := F.finish he
     exact Or.inl ⟨W,hw,sub,pos,he ▸ hg⟩
 
-theorem descend (E : Event D η c V a U n) :
-    (∃ W, ∃ hw : D.Tuple η V a W, W ≤ U ∧ ∀ s, ¬ G.Statewise s → 0 < hw.N s) ∨
-    ∃ w H u W R, ∃ F : Phase D η c V a U n w H u W, F.Birth R := by
-  have hr : E.Rules (fun _ _ => True) := by
-    constructor
-    · intros; trivial
-    · intros; trivial
-    intro w H u W R F _ L
-    obtain ⟨X,hx,hp⟩ := L.positive
-    exact ⟨X,hx,hp,trivial⟩
-  simpa only [Outcome,and_true] using E.descend_with hr
-
 #print axioms descend_with
-#print axioms descend
 end Event
 end UE.Game

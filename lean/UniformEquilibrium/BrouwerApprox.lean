@@ -8,6 +8,9 @@ import Mathlib
   unity, `exists_contMDiffMap_forall_mem_convex_of_local_const`).
 * `exists_pos_le_norm`: a continuous function without zeros on a compact set is bounded away from
   `0` there.
+
+Copied from the library QuittingGames (the proof for quitting games), with the namespace changed from
+`QG.Brouwer` to `UE.Brouwer`, so that the two projects do not declare the same names.
 -/
 
 open Set Filter Topology Metric
@@ -15,7 +18,7 @@ open scoped ContDiff Manifold
 
 noncomputable section
 
-namespace QG.Brouwer
+namespace UE.Brouwer
 
 theorem exists_contDiff_approx {X F : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [FiniteDimensional ℝ X] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -58,4 +61,4 @@ theorem exists_pos_le_norm {X F : Type*} [TopologicalSpace X] [NormedAddCommGrou
   obtain ⟨x₀, hx₀, hmin⟩ := hK.exists_isMinOn hKne hf.norm
   exact ⟨‖f x₀‖, norm_pos_iff.mpr (h0 x₀ hx₀), fun x hx => hmin hx⟩
 
-end QG.Brouwer
+end UE.Brouwer

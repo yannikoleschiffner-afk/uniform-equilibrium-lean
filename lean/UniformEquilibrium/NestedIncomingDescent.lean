@@ -67,10 +67,10 @@ theorem arrivals (E : Event D η c V a U n) (ha : a ∈ heights V (D.lo η) G.hi
     exact ob.elim P.nonempty Guardian.Bad.nonempty
   · intro Y K ob
     exact ob.elim P.common Guardian.Bad.common
-  · intro w H u W F prior Y hy hp K kh ob
+  · intro w H u W F _ Y hy hp K kh ob
     rcases ob with hK | hK
     · exact (P.arrival F hy hp kh hK).lift F hy hp kh (P.nonempty hK)
-    exact Guardian.lift E F (protected_parts prior).2 Y hy hp K kh hK
+    exact Guardian.lift F hy kh hK
   intro w H u W R F _ L
   have cert : L.pool.Certified := fun _ _ _ _ hM => L.pool_mem hM
   refine ⟨L.pool,?_,cert.pairing avoid⟩
@@ -85,7 +85,7 @@ theorem descent :
     Descent D η c V (combine Reg (Guardian.Reg D η V)) (combine Arr (Guardian.Bad D η V)) := by
   refine Descent.of_ascent P.land ?_ ?_ (fun E ha h => P.arrivals E ha h) ?_
   · intro b W hp hn hw box hi K hk
-    exact hk.elim (P.top hp hn hw box hi K) (Guardian.high P.land hp hn hw box hi K)
+    exact hk.elim (P.top hp hn hw box hi K) (Guardian.high P.land box K)
   · intro a b Y W R K ob
     rcases ob with ob | ob
     · obtain ⟨B,hB⟩ := P.asc R K ob

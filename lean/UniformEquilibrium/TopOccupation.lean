@@ -73,17 +73,7 @@ theorem statewise (hm : Converges G m) (cap : G.Cap m) (s : S) (hs : s ∈ C) :
   obtain ⟨b,_,⟨O⟩⟩ := R.occupation hm ⟨s,hs⟩
   exact O.statewise cap s hs
 
-include R in
-theorem implementation (hm : Converges G m) (cap : G.Cap m) (hc : C.Nonempty) :
-    ∃ b : I → ℝ, (∀ i, c i ≤ b i) ∧ ∀ ε : ℝ, 0 < ε →
-      ∃ (σ : Profile A) (N : ℕ) (q₀ : ℝ), 0 < N ∧ 0 < q₀ ∧ q₀ ≤ 1 ∧
-      ∀ s ∈ C, (∀ n ≥ N, G.Pass s σ b ε (fun u => avg u n)) ∧
-        ∀ q : ℝ, 0 < q → q ≤ q₀ → G.Pass s σ b ε (fun u => disc u q) := by
-  obtain ⟨b,hb,⟨O⟩⟩ := R.occupation hm hc
-  exact ⟨b,hb,O.implementation cap⟩
-
 #print axioms occupation
 #print axioms statewise
-#print axioms implementation
 end Rows
 end UE.Game.Top

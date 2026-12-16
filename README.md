@@ -2,7 +2,7 @@
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
-  <img alt="Uniform equilibrium in finite stochastic games. Existence from every initial state, any number of players; checked in Lean 4. The 30,197 lines of the 241 UniformEquilibrium modules as one ribbon cut by section of the paper in the order the proof builds them (§1, §2, §7, §3, §5, §4, §13, §6, §7, §9, §11, §12, §8, §10, §14), after the 836 lines of the four reused QuittingGames modules and ending with Section 14, which proves UE.main; Section 9 is the longest with 7,131 lines." src=".github/assets/banner-light.svg" width="100%">
+  <img alt="Uniform equilibrium in finite stochastic games. Existence from every initial state, any number of players; checked in Lean 4. The 30,047 lines of the 243 UniformEquilibrium modules as one ribbon cut by section of the paper in the order the proof builds them (§1, §2, §7, §3, §5, §4, §13, §6, §7, §9, §11, §12, §8, §10, §14), ending with Section 14, which proves UE.main; Section 9 is the longest with 6,878 lines." src=".github/assets/banner-light.svg" width="100%">
 </picture>
 </p>
 
@@ -19,7 +19,8 @@
 Supplementary material for the paper **Uniform equilibrium in finite stochastic games** by Yannik Ole Schiffner: a
 Lean 4 formalization of its main theorem, and scripts that replay the proof in an external checker.
 
-- Archived release: https://doi.org/10.5281/zenodo.25130585 (Zenodo, version 1, 12 December 2026).
+- Archived release: https://doi.org/10.5281/zenodo.25130585 (Zenodo, version 1, 12 December 2026). The code here has
+  been tidied since; see [Changes since version 1](#changes-since-version-1).
 - Paper: preprint, 12 December 2026.
 - Code license: Apache-2.0.
 
@@ -92,30 +93,42 @@ and depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/architecture-dark.svg">
-  <img alt="Import structure of the library UniformEquilibrium: 241 modules in 15 groups, one per section of the paper with Section 7 split in two, leading from the model in Section 1 to UE.main in Section 14 and to Paper.uniform in Statement.lean. The reused QuittingGames library feeds the equilibrium index of Section 7." src="docs/figures/architecture-light.svg">
+  <img alt="Import structure of the library UniformEquilibrium: 243 modules in 15 groups, one per section of the paper with Section 7 split in two, leading from the model in Section 1 to UE.main in Section 14 and to Paper.uniform in Statement.lean." src="docs/figures/architecture-light.svg">
 </picture>
 
-The 241 modules of `UniformEquilibrium` (30,197 lines) are grouped by section of the paper: each box holds the
+The 243 modules of `UniformEquilibrium` (30,047 lines) are grouped by section of the paper: each box holds the
 modules listed for that section in [the table below](#from-the-paper-to-the-modules), together with the supporting
 modules they are the first to need. An arrow means that a module of the lower box imports one of the upper box;
 arrows implied by a longer path are omitted. The boxes follow the imports rather than the section numbers, so the
 equilibrium index of Section 7 and the occupation results of Section 13 come early and the allocation argument of
-Section 7 late. The library imports four of the 13 modules of `QuittingGames` (836 lines), chiefly its construction
-of the Brouwer degree. [`docs/make_architecture.py`](docs/make_architecture.py) draws the figure from the import lines.
+Section 7 late. The Brouwer degree is built in `BrouwerCore`, `BrouwerApprox` and `BrouwerDegree`.
+[`docs/make_architecture.py`](docs/make_architecture.py) draws the figure from the import lines.
 
 ## Contents
 
 | Path | What it is |
 |---|---|
-| `lean/` | Lean 4 + Mathlib project. The library `UniformEquilibrium` (241 modules in `lean/UniformEquilibrium/`, 30,197 lines) proves `UE.main` and `UE.Game.uniform_equilibrium`: every finite stochastic game with public states and actions has a uniform equilibrium payoff from every initial state. It uses the degree theory of the library `QuittingGames`, included unchanged from the supplement to "Existence of ε-equilibria in quitting games with any number of players" (https://doi.org/10.5281/zenodo.25012846, repository [quitting-games-lean](https://github.com/yannikoleschiffner-afk/quitting-games-lean)). |
+| `lean/` | Lean 4 + Mathlib project. The library `UniformEquilibrium` (243 modules in `lean/UniformEquilibrium/`, 30,047 lines) proves `UE.main` and `UE.Game.uniform_equilibrium`: every finite stochastic game with public states and actions has a uniform equilibrium payoff from every initial state. Its construction of the Brouwer degree is copied from the supplement to "Existence of ε-equilibria in quitting games with any number of players" (https://doi.org/10.5281/zenodo.25012846, repository [quitting-games-lean](https://github.com/yannikoleschiffner-afk/quitting-games-lean)). |
 | `uniform-equilibrium/Statement.lean` | States Theorem 1.1 of the paper with finite tables and real probabilities (`Paper.Statement`), derives it from the library (`Paper.uniform`) and prints the axioms of that proof. The definitions above the divider do not use the library. |
-| `uniform-equilibrium/rebuild-isolated.py` | Compiles the 246 source files that `UniformEquilibrium` imports into an empty directory with `lean` alone, exports `UE.main` and `UE.Game.uniform_equilibrium` and replays the export in the external checker Nanoda. |
+| `uniform-equilibrium/rebuild-isolated.py` | Compiles the 244 source files of the library `UniformEquilibrium` into an empty directory with `lean` alone, exports `UE.main` and `UE.Game.uniform_equilibrium` and replays the export in the external checker Nanoda. |
 | `uniform-equilibrium/verify-statement.py` | Compiles `Statement.lean`, exports `Paper.uniform` and replays it in Nanoda. |
 | `uniform-equilibrium/verify-lean.py` | Builds the library with Lake, checks the sources for placeholders and prints the axioms of the main theorems. |
 
-The files in `lean/` and `uniform-equilibrium/` are identical to version 1 of the Zenodo record up to line endings.
-The rest was added for GitHub: this README's additions, `LICENSE`, `.gitignore`, `.gitattributes`, `CITATION.cff`, the
-figure and its generator in `docs/`, and the workflow in `.github/workflows/`.
+This README's additions, `LICENSE`, `.gitignore`, `.gitattributes`, `CITATION.cff`, the figure and its generator in
+`docs/`, and the workflow in `.github/workflows/` were added for GitHub and are not part of the Zenodo record.
+
+## Changes since version 1
+
+Version 1 of the Zenodo record is commit
+[878e6e4](https://github.com/yannikoleschiffner-afk/uniform-equilibrium-lean/tree/878e6e4), up to line endings. The main
+theorems, the definitions in their statements and the files in `uniform-equilibrium/` have not changed since then. In
+the library,
+
+- unused declarations, hypotheses and instance arguments have been removed;
+- comments cite the sections of the paper and no longer those of earlier drafts;
+- the degree construction is part of `UniformEquilibrium`, in the namespace `UE.Brouwer`. Version 1 contained the whole
+  library `QuittingGames` instead, under the same package name as quitting-games-lean, so the two were hard to use in
+  one project.
 
 ## Lean
 
@@ -125,7 +138,7 @@ Requires [elan](https://github.com/leanprover/elan), the Lean toolchain manager.
 ```
 cd lean
 lake exe cache get                                    # Mathlib's build cache (network access, several GB)
-lake build UniformEquilibrium                         # the library; name the target, the default one is QuittingGames
+lake build                                            # the library UniformEquilibrium
 lake env lean ../uniform-equilibrium/Statement.lean   # Theorem 1.1 and the axioms of its proof
 ```
 

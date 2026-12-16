@@ -2,7 +2,7 @@ import UniformEquilibrium.BasicImports
 import UniformEquilibrium.UniformWitness
 import UniformEquilibrium.RestrictedRows
 
-/-! Part J §6.3, the change of witnessing set on a single side of a
+/-! The change of witnessing set on a single side of a
 merger. U is the projection onto the deviating player's coordinate of
 the available interior labels in a fixed completion. V gives the choices
 above the merger. The two sets of states need not be nested. -/

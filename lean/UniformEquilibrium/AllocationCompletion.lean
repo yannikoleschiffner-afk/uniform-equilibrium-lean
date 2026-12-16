@@ -75,26 +75,6 @@ theorem near (h : Completion D η V a U H W Y)
     exact he.symm ▸ ht
   simpa only [L,ht,↓reduceIte] using he
 
-theorem frozen_mem (h : Completion D η V a U H W Y)
-    (F : Phase D η c V a U n w H u W) {t : S} (ht : t ∉ H) : u t ∈ Y t := by
-  rw [h.fixed t ht]
-  by_cases hu : G.Statewise t
-  · rw [F.solved t hu,(F.inputs _).1 hu]; exact rfl
-  exact (F.frozen t ht hu).2.1
-
-theorem positive (h : Completion D η V a U H W Y)
-    (F : Phase D η c V a U n w H u W) (hs : s ∉ H) (hu : ¬ G.Statewise s) :
-    0 < h.tuple.N s := by
-  by_cases he : U s = closure (W s)
-  · rw [← h.fixed _ hs] at he
-    rw [h.tuple.single F.land F.height hu h.subset he (n := n s)
-      (fun v hv => F.event.value v hv s hu)]
-    exact F.event.pos s hu
-  obtain ⟨v,hv,hw,hy⟩ := h.near F (z := u) (fun t ht => Or.inl (F.fixed t ht))
-    (fun _ _ => rfl) (Q := F.window) F.stable
-  rw [h.tuple.N_eq F.land F.height hy hu,h.fixed _ hs]
-  exact hv (h.tuple.inputs hy) (fun t ht => hw t (h.frozen_mem F ht)) s hs hu he
-
 theorem index (L : F.Switch R)
     (h : Completion D η V a U (H \ R) (Phase.add R (L.side X) W) Y)
     (hs : s ∈ R) : h.tuple.N s = L.value s X := by
@@ -121,7 +101,6 @@ theorem index (L : F.Switch R)
   by_cases hx : s ∈ X <;>
     simp only [Phase.Switch.side,Phase.Switch.value,Phase.Switch.rowValue,hx,↓reduceIte,ht]
 
-#print axioms positive
 #print axioms index
 end Completion
 end UE.Game

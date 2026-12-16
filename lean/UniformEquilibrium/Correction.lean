@@ -1,7 +1,7 @@
 import UniformEquilibrium.Game
 
 /-!
-# Conditional label corrections (state-potentials §7)
+# Conditional label corrections (Section 4 of the paper)
 
 Work one coordinate at a time. An action is the player's own draw, and the
 conditional exit kernel already averages over the other players and Nature.
@@ -77,13 +77,6 @@ theorem total_bound (bound : ∀ t, |f t| ≤ B) : |K.total f| ≤ K.q * B := by
 theorem row_sub (u : E → ℝ) (w : ℝ) (a : A) :
     K.row (fun t => u t - w) a = K.row u a - K.p a * w := by
   simp only [row, p, mul_sub, sum_sub_distrib, sum_mul]
-
-/-- With positive exit probability, the unconditional excess is q(R-w),
-where R is the mean of the exit labels conditional on exit. -/
-theorem total_sub (u : E → ℝ) (w : ℝ) (hq : 0 < K.q) :
-    K.total (fun t => u t - w) = K.q * (K.total u / K.q - w) := by
-  rw [mul_sub, mul_div_cancel₀ _ hq.ne']
-  simp only [total, q, Law.mean, row_sub, mul_sub, sum_sub_distrib, sum_mul, mul_assoc]
 
 theorem exceptional (hz : ∀ a, 0 < K.x.mass a → K.row f a = 0) :
     K.total f = 0 ∧ ∀ a, 0 < K.x.mass a → K.h f a = 0 := by
@@ -194,14 +187,6 @@ theorem second_moment (bound : ∀ t, |f t| ≤ B)
     rw [heq]
     exact mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (sq_nonneg _)) hd) K.q_nonneg
 
-/-- Average the exact conditional incentives over the own-action law. -/
-theorem mean_ic (u : E → ℝ) (w : ℝ) (small : δ < 1)
-    (adm : K.Admissible (fun t => u t - w) δ) :
-    K.x.mean (fun a => (1 - K.p a) * (w + K.h (fun t => u t - w) a) + K.row u a) =
-      w + K.total (fun t => u t - w) :=
-  (mean_congr K.x (g := fun _ => w + K.total (fun t => u t - w))
-    (K.conditional_ic u w small adm)).trans (K.x.const _)
-
 /-- Marginal exit masses factor as the hazard times a conditional law. -/
 def ExitLaw (q : ℝ) (r : Law E) : Prop :=
   ∀ t, K.x.mean (fun a => K.exit a t) = q * r.mass t
@@ -220,16 +205,6 @@ theorem q_of_exitLaw {z : ℝ} {r : Law E} (law : K.ExitLaw z r) : K.q = z := by
   have ht := K.total_of_exitLaw law (fun _ => 1)
   rw [r.const, mul_one] at ht
   simpa only [total, q, Law.mean, row, p, mul_one] using ht
-
-/-- The target in §7 for a specified conditional exit law. This statement
-also covers a zero hazard, for which the conditional law is arbitrary. -/
-theorem target_ic {z : ℝ} {ρ : Law E} (law : K.ExitLaw z ρ)
-    (u : E → ℝ) (w : ℝ) (small : δ < 1)
-    (adm : K.Admissible (fun t => u t - w) δ) (a : A) (ha : 0 < K.x.mass a) :
-    (1 - K.p a) * (w + K.h (fun t => u t - w) a) + K.row u a =
-      w + z * (ρ.mean u - w) := by
-  rw [K.conditional_ic u w small adm a ha, K.total_of_exitLaw law]
-  simp only [Law.mean, mul_sub, sum_sub_distrib, ← sum_mul, ρ.total, one_mul]
 
 /-- Center the next excess at its unconditional mean. -/
 def variance (f : E → ℝ) : ℝ :=
@@ -297,11 +272,11 @@ theorem energy_bound {q B δ : ℝ} (common : ∀ i, (K i).q = q)
       exact (K i).second_moment (bound i) hd small (adm i)
     _ = _ := by simp only [sum_const, card_univ, nsmul_eq_mul, mul_assoc]
 
-/-- The two Taylor estimates and (2) in scalar form. V is the common
+/-- The two Taylor estimates and the potential inequality in scalar form. V is the common
 potential, T the conditional exit potential, d the directional derivative,
 r the squared length of the direction, b the conditional probability of a
-solved exit plus the conditional squared displacement on exits. The variance
-in (2) subtracts q²r when recentering at the mean label. -/
+solved exit plus the conditional squared displacement on exits. The variance in
+the potential inequality subtracts q²r when recentering at the mean label. -/
 structure TaylorStep (g : I → ℝ) (V T d r b c L q Y S : ℝ) : Prop where
   atMean : V + q * d - L * q ^ 2 * r ≤ Y
   atStays : S ≤ (1 - q) * V + linearStay K f g + L * energy K f
@@ -321,7 +296,7 @@ theorem TaylorStep.estimate (step : TaylorStep K f g V T d r b c L q Y S)
   apply le_of_mul_le_mul_left _ hq
   linarith only [step.atMean, stay, step.potential, control, mul_nonneg hc (energy_nonneg K f)]
 
-/-- Equation (4) for a family admitting the indicated scalar Taylor
+/-- The directional inequality for a family admitting the indicated scalar Taylor
 estimates and potential inequality at arbitrarily small scales. The common
 law of exits enters through the fixed coefficients T, d, r and b. -/
 theorem directional_of_taylor (hc : 0 ≤ c) (hL : 0 ≤ L) (hr : 0 ≤ r)
@@ -361,8 +336,8 @@ theorem sum_variance (K : ∀ i, Kernel (D i) E) (f : I → E → ℝ)
     rw [(K i).variance_eq small (adm i), (K i).total_of_exitLaw (common i),
       (K i).total_of_exitLaw (common i), mul_pow]
 
-/-- Equation (4) with finite exit law ρ and exit displacements f. The
-hypotheses supply (2) and Taylor bounds at the mean and on stays. Here
+/-- The directional inequality with finite exit law ρ and exit displacements f. The
+hypotheses supply the potential inequality and Taylor bounds at the mean and on stays. Here
 P is the exit potential (zero at solved outcomes), Z the indicator of a
 solved exit, g the gradient at the common label, and L a remainder bound.
 No independence between coordinates of the corrected labels is assumed. -/
@@ -398,8 +373,6 @@ theorem directional (hc : 0 ≤ c) (hL : 0 ≤ L)
 end Direction
 
 #print axioms Kernel.conditional_ic
-#print axioms Kernel.mean_ic
-#print axioms Kernel.target_ic
 #print axioms Kernel.stay_mean
 #print axioms Kernel.uniform_bound
 #print axioms Kernel.second_moment

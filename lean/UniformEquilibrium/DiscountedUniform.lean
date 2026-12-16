@@ -1,7 +1,7 @@
 import UniformEquilibrium.DiscountedTracker
 import UniformEquilibrium.Cap
 
-/-! Weighted exits §1, uniform punishment and response. The same proof
+/-! Uniform punishment and response (Section 2 of the paper). The same proof
 works for either sign of the player's rewards. The running balance depends
 only on the public sequence of states and joint actions. The proof uses
 finite-horizon induction, with a potential that also pays for every

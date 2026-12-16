@@ -1,6 +1,6 @@
 import UniformEquilibrium.ExitRatio
 
-/-! The finite product comparison in Nested tests §§4–5.
+/-! The finite product comparison for minimal lists (Section 9 of the paper).
 A group is indexed by the set of specified actions outside the limiting
 supports, with each action tagged by its player. The probability of these
 specified actions factors out. The coefficients include the probabilities

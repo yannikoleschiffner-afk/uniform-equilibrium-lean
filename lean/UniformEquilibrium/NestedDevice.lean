@@ -44,10 +44,6 @@ theorem le_interp {z a b c : ℝ} (hz : z ∈ Set.Icc (0:ℝ) 1) (ha : c ≤ a) 
     _ ≤ _ := add_le_add (mul_le_mul_of_nonneg_left ha (sub_nonneg.mpr hz.2))
       (mul_le_mul_of_nonneg_left hb hz.1)
 
-theorem Law_interp {T : Type} [Fintype T] (p : Law T) (z : ℝ) (f g : T → ℝ) :
-    p.mean (fun t => interp z (f t) (g t)) = interp z (p.mean f) (p.mean g) := by
-  simp only [interp,Law.add,Law.smul]
-
 structure Device (I S : Type) where
   r : ℝ
   pos : 0 < r

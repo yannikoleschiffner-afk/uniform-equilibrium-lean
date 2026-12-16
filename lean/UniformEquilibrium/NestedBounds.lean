@@ -29,19 +29,6 @@ theorem bounds : ∃ L M : ℝ, 0 < L ∧ 1 ≤ M ∧ ∀ s (x : Mix A s) i k d,
   exact ⟨l,M,hp,one,fun _ _ i k _ =>
     ⟨le_interp (ramp_mem _ _) ho (hl i k),interp_le (ramp_mem _ _) one (hM i k)⟩⟩
 
-theorem bounded : ∃ K : ℝ, 0 ≤ K ∧ ∀ s (x : Mix A s) i j d,
-    (T.tilt G x i j).mass d ≤ K * (x j).mass d := by
-  obtain ⟨L,M,hl,hm,bd⟩ := T.bounds G
-  have pm := zero_le_one.trans hm
-  refine ⟨M/L,div_nonneg pm hl.le,?_⟩
-  intro s x i k d
-  have le : L ≤ (x k).mean (T.factor G x i k) :=
-    ((x k).const L).symm.le.trans ((x k).mono (fun a => (bd _ x i k a).1))
-  have di : T.density G x i k d ≤ M/L :=
-    (div_le_div_iff₀ (T.normal_pos G x i k) hl).mpr
-      (mul_le_mul (bd s x i k d).2 le hl.le pm)
-  exact (mul_le_mul_of_nonneg_left di ((x k).pos d)).trans_eq (mul_comm _ _)
-
 variable {T} {m : S → I → ℝ}
 
 theorem Sound.control (h : T.Sound m η α C) (G : Game A) :
@@ -95,7 +82,6 @@ theorem Sound.top [∀ s i, Nonempty (A s i)] (h : T.Sound D.m η α C)
   }
   exact R.solved (D := D) hn test index
 
-#print axioms bounded
 #print axioms Sound.top
 end Device
 end UE.Game.Nested

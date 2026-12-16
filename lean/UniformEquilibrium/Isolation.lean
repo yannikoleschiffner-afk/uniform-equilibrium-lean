@@ -1,7 +1,7 @@
 import UniformEquilibrium.BasicImports
 import UniformEquilibrium.ProductLoss
 
-/-! The neighborhood inference of Nested tests §5. Parameters can include
+/-! The passage from tests at a profile to a neighborhood. Parameters can include
 the mixed profile, labels and a positive cutoff. Continuity of the corner
 scores is a hypothesis, so taking the cutoff through zero is not automatic. -/
 noncomputable section

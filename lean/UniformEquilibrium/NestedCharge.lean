@@ -80,8 +80,8 @@ theorem uniform (hs : s ∈ B) :
       ((L.add C k (stage m η α C k z)).game r hr).Tested G B s := by
   obtain ⟨M,d,hM,hd,hp⟩ := h.pricing
   obtain ⟨N,hN,bn⟩ := L.bounded
-  have low := h.valid.priced (d := L.high k) h.free (h.sup.inactive h.free) h.sub
-    (Subset.refl _) hM hd
+  have low := h.valid.priced (d := L.high k) (g := d) h.free (h.sup.inactive h.free) h.sub
+    (Subset.refl _) hM
   filter_upwards [low,(L.add C k (delta m η α k)).large h.gap N] with r lr sr
   intro hr z hz
   have hpos := mul_pos (segment_positive hz) hd

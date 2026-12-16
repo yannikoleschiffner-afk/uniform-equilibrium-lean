@@ -1,6 +1,6 @@
 import UniformEquilibrium.DiscountedProduct
 
-/-! Weighted exits §1. The minimizing coalition randomizes independently.
+/-! Punishment values (Section 2 of the paper). The minimizing coalition randomizes independently.
 Both the minimum over products and each maximum over pure actions are
 attained. We construct the discounted fixed points, characterize them by
 the pure-action inequalities, and pass their recursion to cluster points. -/
@@ -193,7 +193,7 @@ theorem continuousAt_value {γ : ℝ} (hγ : 0 < γ) :
   rw [abs_sub_comm] at b
   linarith only [b, (lt_div_iff₀ hp).mp h.2, abs_nonneg (δ - γ)]
 
-/-- The small-step sequence from weighted exits §1. The proof of the
+/-- A sequence of discount rates with small steps. The proof of the
 uniform guarantees only needs partial-sum bounds and adjacent estimates. -/
 def Slow (m : S → ℝ) : Prop :=
   ∀ ρ : ℝ, 0 < ρ → ∃ γ : ℕ → ℝ,
@@ -229,28 +229,8 @@ theorem row_of_tendsto {m : S → ℝ}
   row_limit G i (l := 𝓝[>] (0 : ℝ)) (γ := id) self_mem_nhdsWithin nhdsWithin_le_nhds
     (tendsto_pi_nhds.mp h) s
 
-/-- Bounded fixed points always have at least one such cluster point. -/
-theorem exists_limit_row :
-    ∃ m : S → ℝ, (∀ s, |m s| ≤ G.B) ∧
-      (∀ s, Row i (fun a : Joint A s => (G.move s a).mean m) (m s)) ∧
-      ∃ γ : ℕ → ℝ, (∀ k, 0 < γ k) ∧ Tendsto γ atTop (𝓝 0) ∧
-        Tendsto (fun k => value G i (γ k)) atTop (𝓝 m) := by
-  let γ : ℕ → ℝ := fun n => 1 / ((n : ℝ) + 1)
-  have hp (k) : 0 < γ k := by unfold γ; positivity
-  have hz : Tendsto γ atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
-  let box : Set (S → ℝ) := Set.univ.pi fun _ => Set.Icc (-G.B) G.B
-  have hc : IsCompact box := isCompact_univ_pi fun _ => isCompact_Icc
-  have mem (k) : value G i (γ k) ∈ box := fun s _ => abs_le.mp (value_bound G i (hp k) s)
-  obtain ⟨m, hm, φ, strict, lim⟩ := hc.tendsto_subseq mem
-  have pos (k) : 0 < (γ ∘ φ) k := hp _
-  have zero := hz.comp strict.tendsto_atTop
-  exact ⟨m, fun t => abs_le.mpr (hm t (Set.mem_univ _)),
-    row_limit G i (Eventually.of_forall pos) zero (tendsto_pi_nhds.mp lim),
-    γ ∘ φ, pos, zero, lim⟩
-
 #print axioms value_iff
 #print axioms value_bound
 #print axioms continuousAt_value
 #print axioms row_of_tendsto
-#print axioms exists_limit_row
 end UE.Discounted

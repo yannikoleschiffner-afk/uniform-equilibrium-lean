@@ -1,6 +1,6 @@
 import UniformEquilibrium.BasicImports
 
-/-! Nested tests §6 and signed lift §1. At a fixed transition kernel,
+/-! The exit ratio (Section 9 of the paper). At a fixed transition kernel,
 the rectangular support condition gives a uniform ratio in neighborhoods
 of an entire compact family. No lower bound on new action masses is used. -/
 noncomputable section

@@ -1,6 +1,5 @@
 import UniformEquilibrium.IndexAmbient
 import UniformEquilibrium.IndexDegree
-import QuittingGames.Basic
 
 /-! The equilibrium index of an isolated set of score equilibria.
 Use the concrete Brouwer degree of the projected best-response residual.
@@ -158,7 +157,7 @@ theorem ind_locally_constant (hg : Continuous (fun q : P × Mix A s => G q.1 q.2
     · exact hn (ho.exclude x hx hcl)
   have hb := bounded_box.subset ho.bounded
   have hK : IsCompact (Set.Icc (0 : ℝ) 1 ×ˢ frontier O) :=
-    isCompact_Icc.prod (QG.Brouwer.isCompact_frontier_of_isBounded hb)
+    isCompact_Icc.prod (Brouwer.isCompact_frontier_of_isBounded hb)
   let H (q : P) (t : ℝ) (z : Space A s) :=
     residual (G p) z + t • (residual (G q) z - residual (G p) z)
   have hc : Continuous (fun r : P × ℝ × Space A s => H r.1 r.2.1 r.2.2) := by
@@ -185,6 +184,16 @@ theorem ind_locally_constant (hg : Continuous (fun q : P × Mix A s => G q.1 q.2
     (fun t ht z hz => hstay (t,z) ⟨ht,hz⟩)
   simpa only [H, zero_smul, add_zero, one_smul, add_sub_cancel] using eq.symm
 
+/-- A function that is locally constant on a preconnected set is constant on it. -/
+theorem eq_of_locallyConst {X Y : Type*} [TopologicalSpace X] {S : Set X}
+    (hS : IsPreconnected S) {f : X → Y} (hloc : ∀ x ∈ S, ∀ᶠ y in nhdsWithin x S, f y = f x)
+    {a b : X} (ha : a ∈ S) (hb : b ∈ S) : f a = f b := by
+  let : TopologicalSpace Y := ⊥
+  have : DiscreteTopology Y := ⟨rfl⟩
+  refine hS.constant (fun x hx => ?_) ha hb
+  rw [ContinuousWithinAt, nhds_discrete Y, Filter.tendsto_pure]
+  exact hloc x hx
+
 /-- Continuation for any connected parameter space, with a clopen
 partition of the graph of equilibria. No path or differentiability is required. -/
 theorem ind_constant [PreconnectedSpace P]
@@ -193,7 +202,7 @@ theorem ind_constant [PreconnectedSpace P]
     (hs : IsClosed {q : P × Mix A s | q.2 ∈ B q.1})
     (hd : IsClosed {q : P × Mix A s | q.2 ∈ eqSet (G q.1) \ B q.1}) (p q : P) :
     ind (G p) (B p) = ind (G q) (B q) :=
-  isPreconnected_univ.eq_of_locallyConst (f := fun t => ind (G t) (B t))
+  eq_of_locallyConst isPreconnected_univ (f := fun t => ind (G t) (B t))
     (fun t _ => (ind_locally_constant hg hsub hs hd t).filter_mono nhdsWithin_le_nhds)
     (Set.mem_univ p) (Set.mem_univ q)
 

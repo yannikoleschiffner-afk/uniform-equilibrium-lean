@@ -87,19 +87,7 @@ theorem expect_zero (h : G.Exit C x q ρ) {f : S → ℝ} (hf : ∀ t ∈ C, f t
   rw [← expect h f]
   exact Law.congr_support _ (fun t _ => by split; exact hf _ ‹_›; rfl)
 
-theorem extend_stay (h : G.MinimalExit C x a J q ρ) (hc : C ⊆ B) :
-    ∀ K, K ⊂ J → G.Stays B (force x a K) := fun K hk => (h.stay K hk).mono hc
-
 theorem chance_forced (i : I) :
     chance G C x i (a i) = hazard G C (force x a {i}) := by rw [force_one]; rfl
-
-theorem chance_le (h : G.MinimalExit C x a J q ρ) (hc : C ⊆ B) (i : I)
-    (hi : i ∈ J) : chance G B x i (a i) ≤ hazard G B (force x a J) := by
-  rw [chance_forced]
-  by_cases he : J = {i}
-  · rw [he]
-  have sub := singleton_subset_iff.mpr hi
-  rw [hazard_zero (extend_stay h hc {i} ⟨sub, fun hv => he (Subset.antisymm hv sub)⟩)]
-  exact hazard_nonneg _
 
 end UE.Game.Nested

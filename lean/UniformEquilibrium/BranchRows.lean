@@ -90,17 +90,6 @@ theorem uncondition {μ : I → ℝ} {g : S → ℝ} {y : Mix A s}
   · simp [hi]
   rw [expect_zero hex (hf i hi),mul_left_comm]
 
-theorem seed_unconditional (hs : s ∈ C) (hu : D.Inputs η u) (ha : α ≤ w)
-    (hl : D.lo η s ≤ α) (hstat : Stationary (V s) (D.lo η s) (G.high s) w)
-    (hz : ∀ i, seedWeights (V s) w i ≠ 0 → ∀ t ∈ C, f i t = 0)
-    (hf : ∀ i, seedWeights (V s) w i ≠ 0 → ∀ t ∉ C, f i t ≤ u t i - α i)
-    (safe : G.Admits D.m α η C x) (ex : G.MinimalExit C x a J q ρ)
-    (joint : ∀ i, J ≠ {i}) :
-    ∑ i, seedWeights (V s) w i * (transition G (force x a J)).mean (f i) ≤
-      (transition G (force x a J)).mean (fun t =>
-        if t ∈ C then 0 else G.live V t (u t) - V s w) :=
-  uncondition ex.exit ex.positive.le hz (R.seed_raw hs hu ha hl hstat hf safe ex joint)
-
 /-- Owner estimate on the actual unconditioned transition. It also
 applies at zero hazard. -/
 theorem owner_raw (hs : s ∈ C) (hu : D.Inputs η u) (ha : α ≤ w)
@@ -148,5 +137,4 @@ theorem owner_raw (hs : s ∈ C) (hu : D.Inputs η u) (ha : α ≤ w)
 
 #print axioms owner_raw
 #print axioms seed_raw
-#print axioms seed_unconditional
 end UE.Game.SharedContact

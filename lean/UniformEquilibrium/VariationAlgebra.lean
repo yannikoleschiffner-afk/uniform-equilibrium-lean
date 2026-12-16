@@ -105,9 +105,6 @@ def point {α : Type} (u : Ultrafilter α) : (α → ℝ) →+* FieldAt u := Ger
 def scalar {α : Type} (u : Ultrafilter α) : ℝ →+* FieldAt u :=
   (point u).comp (RingHom.pi fun _ => RingHom.id ℝ)
 
-theorem scalar_apply {α : Type} (u : Ultrafilter α) (x : ℝ) :
-    scalar u x = point u (fun _ => x) := rfl
-
 theorem point_eq {α : Type} (u : Ultrafilter α) {f g : α → ℝ} :
     point u f = point u g ↔ ∀ᶠ i in (u : Filter α), f i = g i := Germ.coe_eq
 

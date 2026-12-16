@@ -24,10 +24,6 @@ structure Arrival (D : G.Data) (η : ℝ) (U : S → Set (I → ℝ)) (α : I �
   tests : ∀ s ∈ C, ∀ M ∈ J s, ∀ x, Allowed G D.m (ceiling α η) s M x →
     Strict D η U α C s M x
 
-theorem Certificate.arrival (P : Certificate D η U α C J) :
-    Arrival D η U α C J :=
-  ⟨P.toNetwork,P.common,P.inside,P.minima,P.prepared,P.tests⟩
-
 theorem Arrival.certificate (P : Arrival D η U α C J)
     (h : ∀ s ∈ C, ∀ i, α i = D.lo η s i → ∀ t ∈ C, α i = D.lo η t i) :
     Certificate D η U α C J :=

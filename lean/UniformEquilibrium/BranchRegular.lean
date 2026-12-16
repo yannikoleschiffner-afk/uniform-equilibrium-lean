@@ -63,7 +63,7 @@ theorem right : R.levels b = W := by
   exact part_eq_of_meet ((R.tuple R.lt.le s).2 hs) ((R.upper s).2 hs)
     (R.pick_mem s R.lt.le) (R.sub s (R.lower.pick_mem s))
 
-theorem mono (_hr : a ≤ r) (hrq : r ≤ q) : R.levels r ≤ R.levels q := by
+theorem mono (hrq : r ≤ q) : R.levels r ≤ R.levels q := by
   intro s
   unfold levels
   split
@@ -73,7 +73,7 @@ theorem mono (_hr : a ≤ r) (hrq : r ≤ q) : R.levels r ≤ R.levels q := by
 theorem segment (hr : a ≤ r) (hq : q ≤ b) (h : r < q) :
     Regular D η c V r q (R.levels r) (R.levels q) :=
   ⟨R.land,R.pos.trans_le hr,h,fun _ hu => R.gap _ ⟨hr.trans hu.1,hu.2.trans_le hq⟩,
-    R.tuple hr,R.tuple (hr.trans h.le),R.mono hr h.le⟩
+    R.tuple hr,R.tuple (hr.trans h.le),R.mono h.le⟩
 
 theorem indices [∀ s i, Nonempty (A s i)] (hs : ¬ G.Statewise s) :
     R.lower.N s = R.upper.N s := by

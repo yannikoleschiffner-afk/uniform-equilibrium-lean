@@ -116,7 +116,8 @@ theorem fill (hs : s ∈ C) (hx : x ∈ eqSet (G.ordinary s u)) (stay : G.Stays 
   have cl : IsClosed P := by
     have ep : P = ⋂ i, ⋂ d, {r : R | G.ordinary s u (z r) i d ≤ w i} := by
       ext r
-      simp only [P, Set.mem_iInter, Set.mem_setOf_eq]
+      simp only [P, Set.mem_iInter]
+      exact Iff.rfl
     rw [ep]
     exact isClosed_iInter fun i => isClosed_iInter fun d =>
       isClosed_le (cont i d) continuous_const

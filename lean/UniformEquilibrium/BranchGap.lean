@@ -150,38 +150,7 @@ theorem seed_bound (R : SharedContact D η c V C w)
     ∑ i, seedWeights (V s) w i * ρ.mean (f i) ≤ -g :=
   (R.seed_raw hs hu ha hl hstat hf safe ex joint).trans ((gap α ha s hs x safe).2 a J q ρ ex)
 
-theorem owner_bound (R : SharedContact D η c V C w)
-    (hs : s ∈ C) (hu : D.Inputs η u) (ha : α ≤ w)
-    (hl : D.lo η s ≤ α) (hw : Facing (V s) (D.lo η s) (G.high s) k w)
-    (hk : w k = α k)
-    (hfk : f k = fun t => if t ∈ C then 0 else u t k - α k)
-    (hz : ∀ i, i ≠ k → weights (V s) w k seed i ≠ 0 → ∀ t ∈ C, f i t = 0)
-    (hf : ∀ i, i ≠ k → weights (V s) w k seed i ≠ 0 → ∀ t ∉ C, f i t ≤ u t i - α i)
-    (safe : G.Admits D.m α η C x) (zero : (G.response x k d).mean (f k) = 0)
-    (gap : SeedGap G D η V C w u (V s w) g) :
-    ∑ i, weights (V s) w k seed i * (G.response x k d).mean (f i) ≤
-      -g * chance G C x k d :=
-  (R.owner_raw hs hu ha hl hw hk hfk hz hf safe zero).trans ((gap α ha s hs x safe).1 k d)
-
-/-- This applies throughout the replacement of the newly exterior
-labels, including the initial endpoint on the old contact level. -/
-theorem owner_moving (R : SharedContact D η c V C w)
-    (hs : s ∈ C) (hu : D.Inputs η u) (ha : α ≤ w)
-    (hl : D.lo η s ≤ α) (hw : Facing (V s) (D.lo η s) (G.high s) k w)
-    (hk : w k = α k)
-    (hfk : f k = fun t => if t ∈ C then 0 else u t k - α k)
-    (hz : ∀ i, i ≠ k → weights (V s) w k seed i ≠ 0 → ∀ t ∈ C, f i t = 0)
-    (hf : ∀ i, i ≠ k → weights (V s) w k seed i ≠ 0 → ∀ t ∉ C, f i t ≤ u t i - α i)
-    (safe : G.Admits D.m α η C x) (zero : (G.response x k d).mean (f k) = 0)
-    (sub : C ⊆ H) (low : ∀ t ∉ C, G.live V t (u t) ≤ V s w)
-    (gap : ∀ t ∉ H, G.live V t (u t) ≤ V s w - g) :
-    ∑ i, weights (V s) w k seed i * (G.response x k d).mean (f i) ≤
-      -g * chance G H x k d :=
-  (R.owner_raw hs hu ha hl hw hk hfk hz hf safe zero).trans
-    (exterior_gap (G.response x k d) sub low gap)
-
 #print axioms seed_gap_near
-#print axioms owner_moving
 #print axioms seed_bound
 end UE.Game.SharedContact
 

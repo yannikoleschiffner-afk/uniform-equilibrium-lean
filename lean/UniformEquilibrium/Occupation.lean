@@ -102,8 +102,7 @@ structure Barrier (ρ L : ℝ) where
   pos : L < D
   large : L^2 + ρ * L ≤ ρ * D
 
-theorem barrier_exists {L : ℝ} (hρ : 0 < ρ) (_hL : 0 ≤ L) :
-    Nonempty (Barrier ρ L) := by
+theorem barrier_exists (hρ : 0 < ρ) (L : ℝ) : Nonempty (Barrier ρ L) := by
   refine ⟨L + 1 + L^2 / ρ, by linarith [div_nonneg (sq_nonneg L) hρ.le], ?_⟩
   have := mul_div_cancel₀ (L^2) hρ.ne'
   linarith
@@ -128,7 +127,7 @@ theorem risk_step (hρ : 0 < ρ) (hL : 0 ≤ L) {w x : ℝ} (hw : 0 ≤ w) (hx :
 theorem risk_nonneg (hL : 0 ≤ L) {w : ℝ} (hw : -L ≤ w) : 0 ≤ risk Z.D w :=
   div_nonneg (hL.trans Z.pos.le) (by linarith [Z.pos])
 
-theorem risk_cross (_hL : 0 ≤ L) {w : ℝ} (hw : -L ≤ w) (h' : w < 0) : 1 ≤ risk Z.D w := by
+theorem risk_cross {w : ℝ} (hw : -L ≤ w) (h' : w < 0) : 1 ≤ risk Z.D w := by
   rw [risk, le_div_iff₀ (by linarith [Z.pos] : 0 < Z.D + w)]
   linarith
 
@@ -232,7 +231,7 @@ theorem cost_cross (Z : Barrier ρ P.L) (J : Finset I) {w : I → ℝ}
     (hw : ∀ i, -P.L ≤ w i) {j : I} (hj : j ∈ J) (hc : w j < 0) :
     2 * G.B ≤ P.cost Z J w := by
   apply le_mul_of_one_le_right (mul_nonneg (by norm_num) G.nonneg)
-  exact (Z.risk_cross P.L_nonneg (hw j) hc).trans
+  exact (Z.risk_cross (hw j) hc).trans
     (single_le_sum (f := fun i => risk Z.D (w i))
       (fun i _ => Z.risk_nonneg P.L_nonneg (hw i)) hj)
 

@@ -41,8 +41,7 @@ theorem Position.matching (h : P.Position D η c V b U w α C v g)
   have he : ∀ᶠ n in f, Sites D η V (r n) (X n) (β' n) C P.plan (Y n) := by
     filter_upwards [tu,pos,cov] with n ht hp hc
     exact hY n ht hp hc
-  obtain ⟨l,hl,ne,z,tz,hz⟩ := sites_limit h.reg.land h.ne h.reg.unsolved h.minima h.common
-    h.ready.sup app hr tu hm (pos.mono fun _ p => p.common) he cov
+  obtain ⟨l,hl,ne,z,tz,hz⟩ := sites_limit h.reg.land h.ne h.minima app hr hm he
   have ht := (tend.mono_left hl).prodMk_nhds tz
   have near : ∀ᶠ n in l, ∀ s ∈ C, ∀ t ∈ C, (P.shift (V s) (β' n,Y n)).Carries G C t (v t) ↔
       (P.shift (V s) (α,z)).Carries G C t (v t) := by

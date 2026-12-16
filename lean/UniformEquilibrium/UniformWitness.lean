@@ -1,6 +1,6 @@
 import UniformEquilibrium.BasicImports
 
-/-! Guardian §§2, 6–7. For one outside change, the feasible owner coordinates
+/-! Exterior witnesses (Section 8 of the paper). For one outside change, the feasible owner coordinates
 at different exterior states may be chosen independently. The exit weights
 need not sum to one. -/
 noncomputable section
@@ -77,33 +77,6 @@ theorem mixtures [Fintype Z] [Nonempty Z] {P : Z → T → ℝ}
       sum_le_sum fun z _ => mul_le_mul_of_nonneg_left (h z (Set.mem_univ _)) (hpos z)
     _ = -b := by rw [← sum_mul, hsum, one_mul]
 
-/-- When a restriction creates additional exterior states, choose labels
-near the old coordinate infimum. Their total contribution costs at most
-half the margin, uniformly over all tests. Here `F` is the old sum after
-any nonnegative terms have been dropped. -/
-theorem extend {K : Set Z} {F : Z → ℝ} {P : Z → T → ℝ} {b : ℝ}
-    (hb : 0 < b) (old : ∀ z ∈ K, F z ≤ -b)
-    (hp : ∀ z ∈ K, ∀ t, 0 ≤ P z t) (mass : ∀ z ∈ K, (∑ t, P z t) ≤ 1)
-    (near : ∀ t, ∀ ε : ℝ, 0 < ε → ∃ x ∈ U t, x ≤ α + ε) :
-    ∃ u : T → ℝ, (∀ t, u t ∈ U t) ∧
-      ∀ z ∈ K, F z + (∑ t, P z t * (u t - α)) ≤ -(b / 2) := by
-  have half := half_pos hb
-  choose u hu bound using fun t => near t (b / 2) half
-  refine ⟨u, hu, ?_⟩
-  intro z hz
-  have extra : (∑ t, P z t * (u t - α)) ≤ b / 2 := by
-    calc
-      _ ≤ ∑ t, P z t * (b / 2) :=
-        sum_le_sum fun t _ => mul_le_mul_of_nonneg_left
-          (sub_le_iff_le_add'.mpr (bound t)) (hp z hz t)
-      _ ≤ b / 2 := by
-        rw [← sum_mul]
-        exact mul_le_of_le_one_left half.le (mass z hz)
-  calc
-    _ ≤ -b + b / 2 := add_le_add (old z hz) extra
-    _ = -(b / 2) := by rw [add_comm, ← sub_eq_add_neg, ← neg_sub, sub_half]
-
 #print axioms uniform
 #print axioms mixtures
-#print axioms extend
 end UE.Witness

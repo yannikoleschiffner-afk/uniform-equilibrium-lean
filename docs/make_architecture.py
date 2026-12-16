@@ -8,7 +8,7 @@ The script reads the import lines and line counts of every .lean file under
 lean/ and of uniform-equilibrium/Statement.lean, and writes
 docs/figures/architecture-light.svg and docs/figures/architecture-dark.svg.
 
-Grouping. The 241 modules in lean/UniformEquilibrium are too many to draw one
+Grouping. The 243 modules in lean/UniformEquilibrium are too many to draw one
 by one, so they are drawn in groups, one per section of the paper. A group
 starts from the modules that Table 1 of the paper (and the table in README.md)
 lists for that section. Section 7 is split in two, because its
@@ -66,7 +66,6 @@ GROUPS = [
 ]
 MAIN_GROUP = "14"
 LIB = "UniformEquilibrium"
-REUSED = "QuittingGames"
 
 THEMES = {
     "light": dict(text="#1f2328", muted="#59636e", fill="#ffffff", stroke="#d1d9e0",
@@ -205,12 +204,8 @@ def text_width(s, size, mono=False):
 
 
 def layout(nodes, edges, size):
-    """Assign (x, y) centres; external libraries go to the right of their layer."""
+    """Assign (x, y) centres."""
     layer = longest_path_layers(list(nodes), edges)
-    # Pull sources without predecessors (the reused library) down next to their first use.
-    for n in nodes:
-        if nodes[n]["kind"] == "reused":
-            layer[n] = min(layer[b] for a, b in edges if a == n) - 1
     rows = {}
     for n, l in layer.items():
         rows.setdefault(l, []).append(n)
@@ -224,7 +219,7 @@ def layout(nodes, edges, size):
             xs = [pos[a][0] for a, b in edges if b == n and a in pos]
             return sum(xs) / len(xs) if xs else 0.0
 
-        row.sort(key=lambda n: (nodes[n]["kind"] == "reused", bary(n), nodes[n]["order"]))
+        row.sort(key=lambda n: (bary(n), nodes[n]["order"]))
         height = max(nodes[n]["h"] for n in row)
         if len(row) == 1:
             x = max(-slot, min(slot, bary(row[0])))
@@ -273,9 +268,8 @@ def render(nodes, edges, theme, band_label):
         y1 += nodes[a]["h"] / 2
         y2 -= nodes[b]["h"] / 2 + 1.5
         mid = (y1 + y2) / 2
-        dash = ' stroke-dasharray="4 3"' if nodes[a]["kind"] == "reused" else ""
         out.append(f'<path d="M {x1:.1f} {y1:.1f} C {x1:.1f} {mid:.1f} {x2:.1f} {mid:.1f} {x2:.1f} {y2:.1f}" '
-                   f'fill="none" stroke="{c["edge"]}" stroke-width="1.3"{dash} marker-end="url(#arrow)"/>')
+                   f'fill="none" stroke="{c["edge"]}" stroke-width="1.3" marker-end="url(#arrow)"/>')
     for n, node in nodes.items():
         x, y = pos[n]
         h = node["h"]
@@ -283,9 +277,8 @@ def render(nodes, edges, theme, band_label):
         fill = c["accent_fill"] if kind == "main" else c["fill"]
         stroke = c["accent"] if kind in ("main", "statement") else c["stroke"]
         sw = 1.6 if kind in ("main", "statement") else 1
-        dash = ' stroke-dasharray="5 3"' if kind == "reused" else ""
         out.append(f'<rect x="{x - W / 2:.1f}" y="{y - h / 2:.1f}" width="{W}" height="{h}" rx="7" '
-                   f'fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{dash}/>')
+                   f'fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>')
         lines = node["lines"]
         top = y - h / 2 + (12.5 if len(lines) == 3 else 14)
         for i, (text, style) in enumerate(lines):
@@ -317,8 +310,6 @@ def main():
     check_readme_table()
     lib = sorted(m for m in modules if m.startswith(LIB + "."))
     used = closure(modules, LIB)
-    reused = sorted(m for m in used if m.startswith(REUSED + "."))
-    reused_all = sorted(m for m in modules if m == REUSED or m.startswith(REUSED + "."))
     group, edges, order = group_modules(modules)
 
     nodes = {}
@@ -332,19 +323,13 @@ def main():
             lines.append(("UE.main · UE.Game.uniform_equilibrium", "code"))
         nodes[key] = dict(kind=kind, lines=lines, order=order.index(key), members=members,
                           lines_total=n_lines, h=H_MAIN if kind == "main" else H)
-    reused_total = sum(1 for m in modules if m.startswith(REUSED + "."))
-    reused_lines = sum(modules[m][0] for m in reused)
-    nodes[REUSED] = dict(kind="reused", order=-1, h=H, members=reused, lines_total=reused_lines, lines=[
-        (f"{REUSED}, reused unchanged", "title"),
-        (f"{len(reused)} of its {reused_total} modules · {reused_lines:,} lines · degree theory", "count")])
     nodes["Statement"] = dict(kind="statement", order=len(GROUPS), h=H_MAIN, members=["Statement"],
                               lines_total=modules["Statement"][0], lines=[
         ("uniform-equilibrium/Statement.lean", "title"),
         (f"Theorem 1.1 with finite tables · {modules['Statement'][0]} lines", "count"),
         ("Paper.uniform", "code")])
 
-    reused_edges = {(REUSED, group[m]) for m in lib for i in modules[m][1] if i in reused}
-    all_edges = edges | reused_edges | {(MAIN_GROUP, "Statement")}
+    all_edges = edges | {(MAIN_GROUP, "Statement")}
     shown = transitive_reduction(list(nodes), all_edges)
 
     externals = sorted({e for m in used | {"Statement"} for e in modules[m][2]})
@@ -357,10 +342,7 @@ def main():
 
     total = sum(modules[m][0] for m in lib)
     print(f"{LIB}: {len(lib)} modules, {total:,} lines (root file {LIB}.lean: {modules[LIB][0]} lines)")
-    print(f"Import closure of {LIB}.lean: {len(used)} files "
-          f"({len(used & set(lib))} {LIB}, {len(reused)} {REUSED}, root)")
-    print(f"{REUSED}: {len(reused_all)} files, {sum(modules[m][0] for m in reused_all):,} lines in the "
-          f"repository; {len(reused)} used, {reused_lines:,} lines")
+    print(f"Import closure of {LIB}.lean: {len(used)} files ({len(used & set(lib))} modules and the root file)")
     print(f"Statement.lean: {modules['Statement'][0]} lines. External imports: {', '.join(externals)}")
     print(f"Group imports: {len(all_edges)}; drawn after transitive reduction: {len(shown)}")
     titles = {g[0]: g[2] for g in GROUPS}

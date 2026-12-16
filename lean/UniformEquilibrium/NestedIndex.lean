@@ -14,8 +14,6 @@ variable {G : Game A} {s : S} {C B : Finset S} {η c b : ℝ} {D : G.Data}
     {u : S → I → ℝ} {a : Joint A s} {J : Finset I} {q : ℝ} {ρ : Law S}
 
 namespace Device
-local instance {T : Type} [Fintype T] : MetricSpace (Law T) :=
-  MetricSpace.induced Law.mass mass_injective inferInstance
 variable [∀ s i, Nonempty (A s i)]
 variable {P : Type} [MetricSpace P] {T : P → Device I S}
 variable {K : P → Finset S}
@@ -34,6 +32,7 @@ namespace Tracks
 variable (h : Tracks T G K s)
 include h
 
+omit [∀ s i, Nonempty (A s i)] in
 theorem scores : Continuous (fun v : P × Mix A s => (T v.1).score G s v.2) :=
   (h.cont.comp continuous_fst).score G continuous_snd
 

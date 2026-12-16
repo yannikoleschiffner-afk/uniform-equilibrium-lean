@@ -1,8 +1,8 @@
-name = "QuittingGames"
+name = "UniformEquilibrium"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["QuittingGames"]
-# Both libraries use Lean's legacy import semantics. Keep Lake from
+defaultTargets = ["UniformEquilibrium"]
+# The library uses Lean's legacy import semantics. Keep Lake from
 # repeating a module migration notice at every transitive import.
 allowNonModules = true
 
@@ -16,9 +16,6 @@ maxSynthPendingDepth = 3
 name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.37.0-rc2"
-
-[[lean_lib]]
-name = "QuittingGames"
 
 [[lean_lib]]
 name = "UniformEquilibrium"

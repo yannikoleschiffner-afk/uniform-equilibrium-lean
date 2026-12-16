@@ -87,7 +87,7 @@ theorem Low.add (h : T.Low G m η α C r b)
 
 theorem Valid.priced (h : T.Valid G m η α C)
     (hk : k ∉ T.members) (hμ : T.seed k = 0) (sub : B ⊆ C) (sub' : C ⊆ U)
-    (hM : 0 ≤ M) (hg : 0 < g) :
+    (hM : 0 ≤ M) :
     ∀ᶠ r in 𝓝[>] (0:ℝ), ∀ z l, 0 ≤ z → z ≤ g → Pricing C B d l M z →
       (T.extend k U d l).Low G m η α B r z := by
   obtain ⟨b,hb,low⟩ := h
@@ -106,7 +106,7 @@ theorem Valid.add (h : T.Valid G m η α C)
     (hk : k ∉ T.members) (hμ : T.seed k = 0) (sub : B ⊆ C) (sub' : C ⊆ U)
     (hM : 0 ≤ M) (hg : 0 < g) (price : Pricing C B d l M g) :
     (T.extend k U d l).Valid G m η α B :=
-  ⟨g,hg,(h.priced (d := d) hk hμ sub sub' hM hg).mono fun _ hr => hr g l hg.le le_rfl price⟩
+  ⟨g,hg,(h.priced (d := d) (g := g) hk hμ sub sub' hM).mono fun _ hr => hr g l hg.le le_rfl price⟩
 
 #print axioms Valid.add
 end Account

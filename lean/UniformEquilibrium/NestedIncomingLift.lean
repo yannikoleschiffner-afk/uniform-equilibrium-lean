@@ -2,7 +2,7 @@ import UniformEquilibrium.NestedIncomingSources
 import UniformEquilibrium.NestedIncomingStrict
 import UniformEquilibrium.AllocationLift
 
-/-! A type-one obstruction supplies top equilibria. An exit at an
+/-! A weighted obstruction supplies top equilibria. An exit at an
 active floor either encounters a strict exterior minmax gap or is
 supported on contact labels whose displacement is feasible. -/
 noncomputable section
@@ -41,6 +41,7 @@ namespace Incoming
 variable (h : Incoming D η Y α C L scope label y)
 include h
 
+omit [∀ s i, Nonempty (A s i)] in
 theorem strict_minmax (he : 0 < η) (hx : L.Accumulates G C s x)
     (out : ¬ G.Stays (scope i) (Function.update x i (Discounted.pure d))) :
     G.ordinary s D.m x i d < α i + η := by

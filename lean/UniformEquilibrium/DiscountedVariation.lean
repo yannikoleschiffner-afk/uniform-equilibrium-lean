@@ -1,7 +1,7 @@
 import UniformEquilibrium.AnalyticImports
 import UniformEquilibrium.DiscountedUniform
 
-/-! Weighted exits §1, constructing a summable small-step schedule.
+/-! Constructing a summable small-step schedule (Section 2 of the paper).
 
 The increasing coordinate used here is the parameter plus the sum of
 the coordinatewise signed variations, based at 1. Its increments control

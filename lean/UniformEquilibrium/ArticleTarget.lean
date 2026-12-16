@@ -1,7 +1,7 @@
 import UniformEquilibrium.OnePlan
 
 /-!
-The manuscript's quantifiers, with one public plan, an explicit payoff range,
+The paper's quantifiers, with one public plan, an explicit payoff range,
 a strict upper cutoff below one, and arbitrary replacement of one player's
 strategy. Setting R = 1 gives the normalized statement.
 -/

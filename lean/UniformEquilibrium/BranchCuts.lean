@@ -27,7 +27,7 @@ theorem uniform_floors_from (hs : ∀ s ∈ C, ¬ G.Statewise s)
     R.land.generic.minima_floor_iff R.land.potential.smooth h
       (fun t ht => R.gap t ⟨hq.trans ht.1,ht.2.trans_lt hr.2⟩)
       ((R.tuple hq s).2 (hs s hsc)) ((R.tuple (hq.trans h.le) s).2 (hs s hsc))
-      (R.mono hq h.le s) (hm s hsc).1 (hn s hsc).1 i
+      (R.mono h.le s) (hm s hsc).1 (hn s hsc).1 i
   exact fun s hsc i hi t htc =>
     (he t htc i).mp (hf s hsc i ((he s hsc i).mpr hi) t htc)
 

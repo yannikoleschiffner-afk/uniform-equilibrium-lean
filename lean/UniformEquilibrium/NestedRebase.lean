@@ -101,7 +101,7 @@ theorem test_low (hm : L.Bounded M) (i : I) (hi : i ∈ L.book.members) (p : Law
   · simpa [outside,ht] using h.sign i hi t ht
   simpa [outside,ht] using (h.floor i t).2.trans (hm i t)
 
-include h hr z in
+include h z in
 theorem high (hM : 0 ≤ M) (hm : L.Bounded M) :
     (L.rebase d e).High G m η α C g M := by
   intro s hs x hx k a pos zero

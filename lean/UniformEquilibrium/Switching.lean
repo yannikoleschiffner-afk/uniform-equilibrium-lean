@@ -1,6 +1,6 @@
 import UniformEquilibrium.BasicImports
 
-/-! Binary switching, merger §3. The rows with Boolean output one form
+/-! Binary switching (Section 7 of the paper). The rows with Boolean output one form
 a finite set. The real offset can have either sign. -/
 open Finset
 namespace UE.Switching

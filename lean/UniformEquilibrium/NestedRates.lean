@@ -39,7 +39,7 @@ omit [DecidableEq I] [Fintype I] [Fintype S] in
 theorem Supported.inactive (h : L.Supported) (hi : k ∉ L.book.members) :
     L.book.seed k = 0 := (L.diagonal k).symm.trans (h _ hi k)
 
-omit [Fintype S] in
+omit [DecidableEq I] [Fintype S] in
 theorem Supported.sum (h : L.Supported) (k : I) (f : I → ℝ) :
     ∑ i ∈ L.book.members, L.row k i * f i = ∑ i, L.row k i * f i :=
   sum_subset (subset_univ _) fun i _ hi => by rw [h i hi k,zero_mul]

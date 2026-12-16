@@ -51,7 +51,7 @@ theorem Link.move [PreconnectedSpace Y] [∀ s i, Nonempty (A s i)]
     (fun y => h.correct sub (ok y)) hs ?_ p q hp
   filter_upwards [common_tests h.valid h.gap hM] with r hr
   intro hp y
-  exact hr hp (L.rebase (v y) (a' y)) rfl α le_rfl (h.correct sub (ok y)) (h.high sub (ok y) hM bd) _ hs
+  exact hr hp (L.rebase (v y) (a' y)) rfl α le_rfl (h.correct sub (ok y)) (h.high (ok y) hM bd) _ hs
 
 theorem Link.origin (h : L.Link G m η α H C g)
     (ray : ∀ i, i ∉ L.book.members → L.ray i = outside H)

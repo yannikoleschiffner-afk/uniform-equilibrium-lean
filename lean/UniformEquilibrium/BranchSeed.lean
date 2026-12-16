@@ -14,16 +14,6 @@ variable {G : Game A} {s : S} {C H : Finset S} {η c b g κ : ℝ} {D : G.Data}
     {x : Mix A s} {a : Joint A s} {J : Finset I} {q : ℝ}
     {k : I} {d : A s k} {f : I → S → ℝ}
 
-
-theorem direct_seed_gap (h : ∀ t ∉ C, G.live V t (u t) ≤ b - g) :
-    SeedGap G D η V C w u b g := by
-  intro α ha s hs x hx
-  refine ⟨fun i d => direct_gap (G.response x i d) h,fun a J q π ex => ?_⟩
-  have he := direct_gap (transition G (force x a J)) h
-  rw [expect ex.exit,show (transition G (force x a J)).mean (outside C) = q from
-    hazard_eq ex.exit,mul_comm (-g)] at he
-  exact le_of_mul_le_mul_left he ex.positive
-
 variable (R : SharedContact D η c V C w)
 include R
 

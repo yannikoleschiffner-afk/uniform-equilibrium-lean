@@ -82,12 +82,6 @@ def stream (s : S) (σ : Profile A) (i : I) (t : ℕ) := G.stage σ i t [] s
 theorem stream_bound (s : S) (σ : Profile A) (i : I) (t : ℕ) :
     |G.stream s σ i t| ≤ G.B := G.stage_bound σ i t [] s
 
-theorem stage_const {i : I} {c : ℝ} (hc : ∀ s a, G.reward s a i = c)
-    (σ : Profile A) (t : ℕ) (h : History A) (s : S) : G.stage σ i t h s = c := by
-  induction t generalizing h s with
-  | zero => simp only [stage, hc, Law.const]
-  | succ n ih => simp only [stage, ih, Law.const]
-
 #print axioms stream_bound
 end Game
 end UE

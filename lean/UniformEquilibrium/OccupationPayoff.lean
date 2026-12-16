@@ -200,7 +200,7 @@ theorem anchor (hρ : 0 < ρ) (bb : ∀ i, |b i| ≤ G.B) (q : P.Q) (s : S)
     (hv : P.valid q s) (hcap : G.Cap m) {e : ℝ} (he : 3 * ρ < e) :
     G.Anchor s b e := by
   obtain ⟨U⟩ := punish_exists hcap hρ
-  obtain ⟨Z⟩ := barrier_exists hρ P.L_nonneg
+  obtain ⟨Z⟩ := barrier_exists hρ P.L
   obtain ⟨M,hM,small⟩ := P.budget Z hρ
   let w : I → ℝ := fun _ => M
   let C := 2 * P.K + M + P.margin U

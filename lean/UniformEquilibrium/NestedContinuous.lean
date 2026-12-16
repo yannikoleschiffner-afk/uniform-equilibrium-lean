@@ -46,6 +46,7 @@ structure Varies (T : P → Device I S) : Prop where
 variable {T : P → Device I S} (h : Varies T)
     {Y : Type} [TopologicalSpace Y] {X : P → Mix A s}
 
+omit [Fintype I] [DecidableEq I] [Fintype S] in
 theorem varies_const (T : Device I S) : Varies (fun _ : P => T) :=
   ⟨continuous_const,fun _ _ => continuous_const,fun _ _ => continuous_const,
     fun _ _ => continuous_const,fun _ _ => continuous_const,fun _ => continuous_const⟩
@@ -53,6 +54,7 @@ theorem varies_const (T : Device I S) : Varies (fun _ : P => T) :=
 namespace Varies
 include h
 
+omit [Fintype I] [DecidableEq I] [Fintype S] in
 theorem comp {f : Y → P} (hf : Continuous f) : Varies (fun v => T (f v)) :=
   ⟨h.cut.comp hf,fun i t => (h.low i t).comp hf,fun i t => (h.high i t).comp hf,
     fun i t => (h.ray i t).comp hf,fun i k => (h.ratio i k).comp hf,fun i => (h.w i).comp hf⟩

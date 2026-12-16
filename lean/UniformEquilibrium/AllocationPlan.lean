@@ -1,7 +1,6 @@
 import UniformEquilibrium.AllocationStep
 
-/-! A binary block can be frozen after any choice passing the switching
-tests. In particular there is always a choice preserving positivity alone. -/
+/-! A binary block can be frozen after any choice passing the switching tests. -/
 noncomputable section
 namespace UE.Game
 open Filter Topology Discounted Index Occupation Morse
@@ -77,38 +76,6 @@ def side (X : Finset S) (s : S) := if s ∈ X then L.pos s else L.neg s
 
 def labels (X : Finset S) := Block.paint R X L.z₁ L.z₀ u
 
-theorem mono (s : S) (h : X ⊆ Y) : L.rowValue s X ≤ L.rowValue s Y := by
-  unfold rowValue
-  apply add_le_add_right
-  apply Nat.cast_le.mpr
-  apply Finset.card_le_card
-  intro M hm
-  obtain ⟨hm,hx⟩ := Finset.mem_filter.mp hm
-  exact Finset.mem_filter.mpr ⟨hm,(G.switchRow s L.e M).mono h hx⟩
-
-theorem positive :
-    ∃ X ⊆ R, ∀ s ∈ R, 0 < L.value s X := by
-  let Good (X : Finset S) := X ⊆ R ∧ ∀ s ∈ X, 0 < L.rowValue s X
-  obtain ⟨X,hx,hmax⟩ := Finset.exists_max_image (R.powerset.filter Good) Finset.card
-    ⟨∅,by simp [Good]⟩
-  obtain ⟨hxr,hg⟩ := (Finset.mem_filter.mp hx).2
-  refine ⟨X,hxr,fun s hs => ?_⟩
-  unfold value
-  split
-  · exact hg _ ‹_›
-  next hn =>
-    by_contra! h
-    have hpos := F.event.pos _ (F.unsolved _ (L.block.sub hs))
-    have hi := Finset.insert_subset_iff.mpr ⟨hs,hxr⟩
-    have hgood : Good (insert s X) := by
-      refine ⟨hi,fun t ht => lt_of_lt_of_le ?_ (L.mono t (Finset.subset_insert s X))⟩
-      rcases Finset.mem_insert.mp ht with rfl | ht
-      · exact hpos.trans_le (sub_nonpos.mp h)
-      exact hg t ht
-    have hh := hmax _ (Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr hi,hgood⟩)
-    rw [Finset.card_insert_of_notMem hn] at hh
-    exact (Nat.not_succ_le_self _ hh)
-
 theorem freeze (h : ∀ s ∈ R, 0 < L.value s X) :
     F.Step R (L.labels X) (L.side X) := by
   refine ⟨L.block.bottom.1,L.block.sub,fun t ht => by simp [labels,Block.paint,ht],
@@ -126,7 +93,6 @@ theorem freeze (h : ∀ s ∈ R, 0 < L.value s X) :
   obtain ⟨hp,hn⟩ := hv hi (fun t ht => by rw [hw t ht]; simp [labels,Block.paint,ht]) s hs
   by_cases hx : s ∈ X <;> simpa only [side,value,rowValue,hx,↓reduceIte,hp,hn] using h s hs
 
-#print axioms positive
 #print axioms freeze
 end Switch
 end Phase

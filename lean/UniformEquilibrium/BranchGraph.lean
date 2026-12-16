@@ -51,14 +51,6 @@ theorem WeakComm.region (h : G.WeakComm D.m α η C)
     (hb : ∀ t ∈ C, α ∈ D.box η t) : Region D η c V C α :=
   ⟨P,hu,hb,h _ (by linarith only [P.small.1])⟩
 
-theorem WeakComm.region_of_common (h : G.WeakComm D.m α η C)
-    (P : Landscape D η c V) (hu : ∀ t ∈ C, ¬ G.Statewise t)
-    (hc : ∀ t ∈ C, L ∈ parts (below (V t) (D.lo η t) (G.high t) b))
-    (hm : Minima L α) : Region D η c V C α := by
-  refine h.region P hu (fun t ht => ?_)
-  rw [Data.box_eq]
-  exact hm.bounds ((part_subset (hc t ht)).trans inter_subset_left)
-
 /-- A bottom class of a graph communicates for its own smaller
 internal-state requirement. -/
 theorem communicates_bottom (h : Top.Bottom (G.Edge m α κ C) C B) :
@@ -88,21 +80,6 @@ theorem strongComm_or_cut (G : Game A) (m : S → I → ℝ) (α : I → ℝ) (h
   intro hh
   exact h ((Finset.Subset.antisymm hB.2.1 hh) ▸ hs)
 
-theorem WeakComm.subset_bottom (h : G.WeakComm m α η C)
-    (hη : 0 < η) (hα : α ≤ w) (hc : C ⊆ H)
-    (hb : Top.Bottom (G.Edge m w (3*η) H) H B)
-    (hs : s ∈ C) (hs' : s ∈ B) : C ⊆ B := by
-  intro t ht
-  have hp := h _ (show 2*η < 3*η by linarith) s hs t ht
-  clear ht
-  induction hp with
-  | refl => exact hs'
-  | @tail a v _ he ih =>
-    obtain ⟨ha,x,hx,hv⟩ := he
-    exact hb.2.2.1 a ih v ⟨hc ha,x,⟨fun z hz => hc (hx.1 z hz),
-      fun i d => (hx.2 i d).trans (add_le_add_left (hα i) _)⟩,hv⟩
-
 #print axioms weakComm_limit
 #print axioms strongComm_or_cut
-#print axioms WeakComm.subset_bottom
 end UE.Game

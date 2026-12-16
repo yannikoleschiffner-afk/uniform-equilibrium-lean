@@ -12,15 +12,15 @@ open scoped ContDiff Classical
 variable {J : Type} [Fintype J] {d : J → ℕ}
 
 def productDensity (d : J → ℕ) : Density (Blocks d) where
-  val x := ∏ j, QG.Brouwer.bump (d j) (x j)
+  val x := ∏ j, Brouwer.bump (d j) (x j)
   smooth := by
     have aux (t : Finset J) :
-        ContDiff ℝ ∞ (fun x : Blocks d => ∏ j ∈ t, QG.Brouwer.bump (d j) (x j)) := by
+        ContDiff ℝ ∞ (fun x : Blocks d => ∏ j ∈ t, Brouwer.bump (d j) (x j)) := by
       induction t using Finset.induction_on with
       | empty => simp only [Finset.prod_empty]; exact contDiff_const
       | @insert j t hj ih =>
         simp only [Finset.prod_insert hj]
-        exact (QG.Brouwer.contDiff_bump.comp (contDiff_apply ℝ (fun i => Vec (d i)) j)).mul ih
+        exact (Brouwer.contDiff_bump.comp (contDiff_apply ℝ (fun i => Vec (d i)) j)).mul ih
     exact aux _
   vanishes := by
     intro x h
@@ -28,18 +28,18 @@ def productDensity (d : J → ℕ) : Density (Blocks d) where
       rw [← pi_norm_lt_iff (by norm_num : (0 : ℝ) < 1 / 2)]
       exact not_lt.mpr h
     obtain ⟨j, hj⟩ := not_forall.mp hn
-    exact Finset.prod_eq_zero (Finset.mem_univ j) (QG.Brouwer.bump_eq_zero (le_of_not_gt hj))
+    exact Finset.prod_eq_zero (Finset.mem_univ j) (Brouwer.bump_eq_zero (le_of_not_gt hj))
 
 theorem integral_product {f : ∀ j, Vec (d j) → Vec (d j)}
     (hf : ∀ j, ContDiff ℝ ∞ (f j)) (O : ∀ j, Set (Vec (d j))) :
     Heinz.J (productDensity d) (productMap f) (Set.univ.pi O) =
-      ∏ j, QG.Brouwer.J (f j) (O j) := by
+      ∏ j, Brouwer.J (f j) (O j) := by
   let H (j : J) (z : Vec (d j)) :=
-    QG.Brouwer.bump (d j) (f j z) * (fderiv ℝ (f j) z).det
+    Brouwer.bump (d j) (f j z) * (fderiv ℝ (f j) z).det
   have eq (z : Blocks d) : (productDensity d).val (productMap f z) *
       (fderiv ℝ (productMap f) z).det = ∏ j, H j (z j) := by
     rw [product_det hf, show (∏ j, H j (z j)) =
-      (∏ j, QG.Brouwer.bump (d j) (f j (z j))) * ∏ j, (fderiv ℝ (f j) (z j)).det from
+      (∏ j, Brouwer.bump (d j) (f j (z j))) * ∏ j, (fderiv ℝ (f j) (z j)).det from
         Finset.prod_mul_distrib]
     rfl
   unfold Heinz.J
@@ -64,8 +64,8 @@ variable {f : ∀ j, Vec (d j) → Vec (d j)} {O : ∀ j, Set (Vec (d j))}
 theorem separation (hf : ∀ j, Continuous (f j)) (hb : ∀ j, Bornology.IsBounded (O j))
     (hz : ∀ j, ∀ x ∈ frontier (O j), f j x ≠ 0) :
     ∃ r : ℝ, 0 < r ∧ ∀ j, ∀ x ∈ frontier (O j), 2 * r ≤ ‖f j x‖ := by
-  choose m pos bound using fun j => QG.Brouwer.exists_pos_le_norm
-    (QG.Brouwer.isCompact_frontier_of_isBounded (hb j)) (hf j).continuousOn (hz j)
+  choose m pos bound using fun j => Brouwer.exists_pos_le_norm
+    (Brouwer.isCompact_frontier_of_isBounded (hb j)) (hf j).continuousOn (hz j)
   have tail : ∀ᶠ r : ℝ in 𝓝[>] 0, ∀ j, 2 * r ≤ m j := by
     refine eventually_all.mpr fun j => ?_
     filter_upwards [nhdsWithin_le_nhds (gt_mem_nhds (half_pos (pos j)))] with r hr
@@ -88,7 +88,7 @@ theorem product_formula (hf : ∀ j, Continuous (f j)) (ho : ∀ j, IsOpen (O j)
       Heinz.J (productDensity d) (c • h) (Set.univ.pi O) =
         ∏ j, degree (f j) (O j) := by
   obtain ⟨r, hr, sep⟩ := separation hf hb hz
-  choose g smooth near using fun j => QG.Brouwer.exists_contDiff_approx
+  choose g smooth near using fun j => Brouwer.exists_contDiff_approx
     (isClosed_closure (s := O j)) (hf j).continuousOn hr
   let V := Set.univ.pi O
   have opened : IsOpen V := isOpen_set_pi Set.finite_univ (fun j _ => ho j)
@@ -103,12 +103,12 @@ theorem product_formula (hf : ∀ j, Continuous (f j)) (ho : ∀ j, IsOpen (O j)
       (hl : r ≤ ‖x‖) : 1 ≤ ‖c • x‖ := by
     rw [norm_smul, Real.norm_of_nonneg hc.le]
     exact scale.trans (mul_le_mul_of_nonneg_left hl hc.le)
-  have each (j : J) : degree (f j) (O j) = QG.Brouwer.J (c • g j) (O j) := by
-    have good : QG.Brouwer.GoodApprox (f j) (g j) (O j) := by
+  have each (j : J) : degree (f j) (O j) = Brouwer.J (c • g j) (O j) := by
+    have good : Brouwer.GoodApprox (f j) (g j) (O j) := by
       refine ⟨smooth j, fun x hx => ?_⟩
       exact (near j x (frontier_subset_closure hx)).trans_le (by linarith only [sep j x hx, hr])
-    rw [degree, QG.Brouwer.deg_eq (ho j) (hb j) good]
-    exact QG.Brouwer.dsm_eq (smooth j) (ho j) (hb j) hc fun x hx =>
+    rw [degree, Brouwer.deg_eq (ho j) (hb j) good]
+    exact Brouwer.dsm_eq (smooth j) (ho j) (hb j) hc fun x hx =>
       large (offset (sep j x hx) (near j x (frontier_subset_closure hx)))
   let H (q : ℝ × Blocks d) := c • ((1 - q.1) • h q.2 + q.1 • productMap g q.2)
   have hH : ContDiff ℝ ∞ H :=
@@ -165,8 +165,8 @@ theorem product_stable (hf : ∀ j, Continuous (f j)) (ho : ∀ j, IsOpen (O j))
     have hi := close x hx'
     rw [eq, zero_sub, norm_neg] at hi
     linarith
-  obtain ⟨m, hm, lower⟩ := QG.Brouwer.exists_pos_le_norm hv.isCompact_closure hh.continuousOn hzero
-  obtain ⟨g, hg, near⟩ := QG.Brouwer.exists_contDiff_approx
+  obtain ⟨m, hm, lower⟩ := Brouwer.exists_pos_le_norm hv.isCompact_closure hh.continuousOn hzero
+  obtain ⟨g, hg, near⟩ := Brouwer.exists_contDiff_approx
     (isClosed_closure (s := V)) hh.continuousOn (lt_min he (half_pos hm))
   have hg' (x : Blocks d) (hx : x ∈ frontier V) : ‖g x - productMap f x‖ < r := by
     have hh' := (near x (frontier_subset_closure hx)).trans_le (min_le_left _ _)

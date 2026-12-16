@@ -32,11 +32,6 @@ theorem Minima.union (h : Minima X α) (h' : Minima Y β) :
   obtain ⟨z,hz,hzi⟩ := h'.attain i
   exact ⟨z,.inr hz,hzi.trans (min_eq_right hle).symm⟩
 
-theorem Minima.merged (h : Minima X α) (h' : Minima Y β) (he : L = closure X ∪ closure Y) :
-    Minima L (fun i => min (α i) (β i)) := by
-  rw [he]
-  exact h.closure_eq.union h'.closure_eq
-
 theorem Poles.separate_minima (p : Poles V lo hi a w e X Y) {k : I}
     (hk : 0 < e k) (h : ∀ z ∈ below V lo hi a, z k ≠ w k)
     (hx : Minima X α) (hy : Minima Y β) :

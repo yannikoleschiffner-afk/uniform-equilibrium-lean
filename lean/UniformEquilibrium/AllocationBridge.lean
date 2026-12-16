@@ -45,14 +45,5 @@ theorem Descent.of_ascent (l : G.Landscape D η c V)
   obtain ⟨L,hl⟩ := asc ⟨l,ha,hab,hg,hu,hw,hsub⟩ K ho
   exact hn L hl
 
-theorem Event.Approach.exclude {E : Event D η c V a U n}
-    (h : E.Approach Reg)
-    (ext : ∃ᶠ t in 𝓝[>] a, ∀ W, ∀ hw : D.Tuple η V t W, U ≤ W →
-      t ∉ heights V (D.lo η) G.high → (∀ s, ¬ G.Statewise s → n s = hw.N s) →
-        ∃ K, Reg t W K) : False := by
-  obtain ⟨t,ht,W,hw,sub,hn,hi,ho⟩ := (ext.and_eventually h).exists
-  obtain ⟨K,hK⟩ := ht W hw sub hn hi
-  exact ho K hK
-
 #print axioms Descent.of_ascent
 end UE.Game

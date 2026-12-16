@@ -41,12 +41,6 @@ theorem expand (L : (E) →L[ℝ] ℝ) (x : E) :
 def tilt (U : (E) → ℝ) (p x : E) : ℝ := U x + ∑ i, p i * x i
 
 omit [DecidableEq I] in
-theorem tilt_smooth {U : (E) → ℝ} (h : ContDiff ℝ ∞ U) (p : E) :
-    ContDiff ℝ ∞ (tilt U p) := by
-  unfold tilt
-  simpa only [linear_apply] using h.add (linear p).contDiff
-
-omit [DecidableEq I] in
 theorem tilt_fderiv {U : (E) → ℝ} (h : ContDiff ℝ ∞ U) (p x : E) :
     fderiv ℝ (tilt U p) x = fderiv ℝ U x + linear p := by
   have he : tilt U p = U + (linear p : (E) → ℝ) := by

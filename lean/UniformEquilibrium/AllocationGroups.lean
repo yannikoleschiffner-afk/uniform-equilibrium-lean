@@ -25,6 +25,7 @@ def group (G : Game A) (s : S) (M : ∀ i, Finset (A s i)) (u : S → I → ℝ)
 def groups (G : Game A) (s : S) (J : Finset (∀ i, Finset (A s i))) (u : S → I → ℝ) :
     Set (Mix A s) := {x | ∃ M ∈ J, x ∈ G.group s M u}
 
+omit [∀ s i, Nonempty (A s i)] in
 theorem confines.eventually (h : G.confines s M u) :
     ∀ᶠ v in 𝓝 u, G.confines s M v := by
   let bad (i : I) (d : A s i) : Set ((S → I → ℝ) × Mix A s) :=

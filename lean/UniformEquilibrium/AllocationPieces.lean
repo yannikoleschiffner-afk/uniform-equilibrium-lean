@@ -28,12 +28,6 @@ structure Piece (G : Game A) (s : S) (Q : Set (S → I → ℝ))
 
 namespace Piece
 omit [∀ s i, Nonempty (A s i)] in
-theorem shrink (h : G.Piece s Q B) (hz : Z ⊆ Q) : G.Piece s Z B where
-  sub v hv := h.sub v (hz hv)
-  closed hw hm := h.closed hw (fun p => hz (hm p))
-  other hw hm := h.other hw (fun p => hz (hm p))
-
-omit [∀ s i, Nonempty (A s i)] in
 theorem compl (h : G.Piece s Q B) : G.Piece s Q (G.rest s B) where
   sub _ _ _ hx := hx.1
   closed hw hm := h.other hw hm
@@ -93,6 +87,7 @@ theorem stable (h : G.Piece s Q B) (hu : u ∈ Q) :
 
 variable {f : (I → ℝ) → ℝ} {l r : I → ℝ}
 
+omit [∀ s i, Nonempty (A s i)] in
 theorem strict (h : G.Piece s Q B) (hu : u ∈ Q) (hf : Continuous f)
     (hlt : ∀ x ∈ B u, f (G.output u x) < a) :
     ∀ᶠ v in 𝓝 u, v ∈ Q → ∀ x ∈ B v, f (G.output v x) < a := by

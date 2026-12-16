@@ -84,7 +84,7 @@ variable {I S : Type} [Fintype I] [DecidableEq I] [Fintype S]
 variable {A : S → I → Type} [∀ s i, Fintype (A s i)]
 variable (G : Game A) {R : ℝ}
 
-/-- The payoff and deviation bounds with the manuscript's quantifiers. -/
+/-- The payoff and deviation bounds with the paper's quantifiers. -/
 theorem uniform_equilibrium [∀ s i, Nonempty (A s i)] (hr : ∀ s a i, |G.reward s a i| ≤ R) :
     ∃ v : S → I → ℝ, (∀ s i, |v s i| ≤ R) ∧
       ∀ ε : ℝ, 0 < ε →

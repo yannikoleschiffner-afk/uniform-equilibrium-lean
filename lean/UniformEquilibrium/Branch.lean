@@ -1,10 +1,11 @@
 import UniformEquilibrium.Pending
-import UniformEquilibrium.MorseLimits
+import UniformEquilibrium.MorseContinuation
+import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 /-!
 The sign of a tangent direction labels the incident components at every
-state of a common block. Component membership is local near the critical
-point, even when some pairs of branches reconnect farther out.
+state of a common block. Near the critical point both components contain
+interior points that keep the strict order of every controller.
 -/
 noncomputable section
 namespace UE.Morse
@@ -41,23 +42,6 @@ theorem distinct (hL : L ∈ parts (below V lo hi a)) (hM : M ∈ parts (below V
     X ≠ Y := by
   rintro rfl
   exact hne ((or_self_iff.mp (p.cover L hL hwL)).trans (or_self_iff.mp (p.cover M hM hwM)).symm)
-
-theorem signs (h : X ≠ Y) :
-    ∀ᶠ z in 𝓝 w,
-      (z ∈ X ↔ z ∈ below V lo hi a ∧ fderiv ℝ V z e < 0) ∧
-      (z ∈ Y ↔ z ∈ below V lo hi a ∧ 0 < fderiv ℝ V z e) := by
-  filter_upwards [p.sides] with z hz
-  constructor
-  · constructor
-    · intro hx
-      have hb := part_subset p.plus hx
-      exact ⟨hb, lt_of_not_ge (fun h' => h (part_eq_of_meet p.plus p.minus hx ((hz hb).2 h')))⟩
-    exact fun ⟨hb,h'⟩ => (hz hb).1 h'.le
-  constructor
-  · intro hy
-    have hb := part_subset p.minus hy
-    exact ⟨hb, lt_of_not_ge (fun h' => h (part_eq_of_meet p.plus p.minus ((hz hb).1 h') hy))⟩
-  exact fun ⟨hb,h'⟩ => (hz hb).2 h'.le
 
 /-- At a varying controller, one excluded coordinate slice separates
 the entire two incoming components by connectedness. -/
@@ -145,30 +129,7 @@ theorem branches (hs : s ∈ C) (h : Down D η V s w e) :
 variable {X Y : S → Set (I → ℝ)}
     (p : ∀ t ∈ C, Poles (V t) (D.lo η t) (G.high t) b w e (X t) (Y t))
 
-theorem box_local (hs : s ∈ C) (ht : t ∈ C) :
-    ∀ᶠ z in 𝓝 w, z ∈ Icc (D.lo η s) (G.high s) → z ∈ Icc (D.lo η t) (G.high t) := by
-  have hh (i : I) : ∀ᶠ z in 𝓝 w, D.lo η s i ≤ z i → D.lo η t i ≤ z i := by
-    rcases ((B.bounds ht).1 i).eq_or_lt with he | h
-    · have he' := B.shared_floor ht i he.symm s hs
-      rw [← he',he]
-      exact Eventually.of_forall (fun _ h => h)
-    filter_upwards [((continuous_apply i).tendsto w).eventually (eventually_gt_nhds h)]
-      with z hz _
-    exact hz.le
-  filter_upwards [eventually_all.mpr hh] with z hz ha
-  exact ⟨fun i => hz i (ha.1 i),ha.2⟩
-
 include p
-
-theorem poles_local (hs : s ∈ C) (ht : t ∈ C) (h₁ : X s ≠ Y s) (h₂ : X t ≠ Y t) :
-    ∀ᶠ z in 𝓝 w, (z ∈ X s ↔ z ∈ X t) ∧ (z ∈ Y s ↔ z ∈ Y t) := by
-  have he := B.agree hs ht
-  filter_upwards [(p s hs).signs h₁, (p t ht).signs h₂,
-    B.box_local hs ht, B.box_local ht hs, he, (show fderiv ℝ (V s) =ᶠ[𝓝 w] fderiv ℝ (V t) from he.fderiv)] with z hz hz' h h' hv hd
-  have hb : z ∈ below (V s) (D.lo η s) (G.high s) b ↔
-      z ∈ below (V t) (D.lo η t) (G.high t) b :=
-    and_congr ⟨h,h'⟩ (by simp only [Set.mem_ofPred, hv])
-  simp only [hz.1,hz.2,hz'.1,hz'.2,hb,hd, and_self]
 
 omit p in
 private theorem perturb_label {l : I → ℝ} {M : Set (I → ℝ)} (t : S)

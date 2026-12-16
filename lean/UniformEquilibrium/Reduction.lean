@@ -120,7 +120,7 @@ theorem uniform_iff_statewise : G.Uniform ↔ ∀ s, G.Statewise s := by
   obtain ⟨a, b⟩ := abs_le.mp ((ok s).1 n hn i).1
   exact ⟨by linarith, fun τ ht => by linarith [((ok s).1 n hn i).2 τ ht]⟩
 
-/-- The proposed general theorem as a proposition. -/
+/-- The general theorem as a proposition. It is proved as `UE.main` in `Existence.lean`. -/
 def Target : Prop := ∀ (I S : Type) [Fintype I] [DecidableEq I] [Fintype S]
   [Nonempty I] [Nonempty S] (A : S → I → Type)
   [∀ s i, Fintype (A s i)] [∀ s i, Nonempty (A s i)] (G : Game A), G.Uniform

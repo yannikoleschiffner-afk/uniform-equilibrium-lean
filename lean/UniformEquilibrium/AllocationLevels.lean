@@ -128,17 +128,7 @@ theorem initial (H : G.Landscape D η c V)
   simp only [U,hs,↓reduceIte]
   exact (h.inputs h.pick_mem).output H.small.1.le hx
 
-theorem eventually_initial (H : G.Landscape D η c V) :
-    ∀ᶠ a : ℝ in atTop, ∃ U, ∃ h : D.Tuple η V a U, ∀ s, ¬ G.Statewise s → h.N s = 1 := by
-  have h : ∀ᶠ a in atTop, ∀ s, ∀ x ∈ D.box η s, V s x < a := by
-    rw [eventually_all]
-    intro s
-    obtain ⟨b,hb⟩ := ((D.box_compact η s).image (H.potential.smooth s).continuous).bddAbove
-    exact (eventually_gt_atTop b).mono fun _ ha x hx => (hb (Set.mem_image_of_mem _ hx)).trans_lt ha
-  exact h.mono (fun _ ha => initial H ha)
-
 #print axioms Tuple.upper
 #print axioms Tuple.regular
-#print axioms eventually_initial
 end Data
 end UE.Game

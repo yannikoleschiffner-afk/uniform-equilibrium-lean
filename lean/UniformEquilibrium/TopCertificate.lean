@@ -25,12 +25,5 @@ theorem solved (hn : C.Nonempty) (hd : T.Departures)
   exact F.solved D.floors D.caps ⟨r,hr⟩ (by rw [hg]; exact T.cg)
     (by rw [hg,hz]; exact T.isolated hm neg) (by rw [hg,hz]; exact hi)
 
-theorem exclusion (hn : C.Nonempty) (ha : ∀ s ∈ C, ¬ G.Statewise s)
-    (hd : T.Departures) : ∃ s ∈ C, ind (T.g s) (T.Z s) = 0 := by
-  by_contra! hi
-  obtain ⟨s,hs,h⟩ := T.solved hn hd hi
-  exact ha s hs h
-
 #print axioms solved
-#print axioms exclusion
 end UE.Game.Top.Tests

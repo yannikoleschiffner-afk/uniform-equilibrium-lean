@@ -77,7 +77,7 @@ theorem score_zero (D : G.Data) (η : ℝ) (C : Finset S) (w : I → ℝ) (v : S
 variable [∀ s i, Nonempty (A s i)]
 variable {U W : S → Set (I → ℝ)} {n : S → ℝ} {F : Phase D η c V b U n w H u W}
 
-theorem selected (h : F.Birth C) (hs : s ∈ C) (_hs₀ : s₀ ∈ C) (hr : 0 < r) :
+theorem selected (h : F.Birth C) (hs : s ∈ C) (hr : 0 < r) :
     ((scheme D η C w u (V s₀) 0).game r hr).Z G C s = G.selected s u (U s) := by
   have B := h.1
   have fix : ∀ t ∈ C, u t = w := fun t ht => B.fixed t (B.sub ht)
@@ -106,7 +106,7 @@ theorem carries_zero (h : F.Birth C) (hs : s ∈ C) (hs₀ : s₀ ∈ C) (hg : 0
   have iso := (ok.toCorrect.sound hr).isolated hs (tests hr)
   have heq := shift_index (Device.continuous_score _ _ _) iso
     (score_zero D η C w u (V s₀) hr (fun t ht => B.fixed t (B.sub ht)))
-  rw [Device.number,heq,selected h hs hs₀ hr,F.worth s (B.unsolved s (B.sub hs))]
+  rw [Device.number,heq,selected h hs hr,F.worth s (B.unsolved s (B.sub hs))]
   exact le_rfl
 
 

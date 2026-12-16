@@ -29,8 +29,8 @@ structure Pending (D : G.Data) (η c : ℝ) (V : S → (I → ℝ) → ℝ)
 /-- Closure under the enlarged graph is stronger than closure under the
 top equilibria alone. -/
 structure Block (D : G.Data) (η c : ℝ) (V : S → (I → ℝ) → ℝ)
-    (H C : Finset S) (b : ℝ) (w : I → ℝ) (u : S → I → ℝ)
-    extends Pending D η c V H b w u : Prop where
+    (H C : Finset S) (b : ℝ) (w : I → ℝ) (u : S → I → ℝ) : Prop
+    extends Pending D η c V H b w u where
   bottom : Top.Bottom (G.Edge D.m w (3*η) H) H C
 
 namespace Pending

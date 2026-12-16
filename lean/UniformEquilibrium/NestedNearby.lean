@@ -62,13 +62,6 @@ theorem nearby (h : Family F) (hs : s ∈ C) (Z : Set Y) (hp : p ∈ Z)
   rw [credit v hz,credit p hp,hv hz]
 
 omit [∀ s i, Nonempty (A s i)] in
-theorem fixed_tests {b g M : ℝ} (h : L.Correct D.m η α C)
-    (hb : 0 < b) (hM : 0 ≤ M) (hs : s ∈ C)
-    (lo : L.book.Low G D.m η α C r b) (hi : L.High G D.m η α C g M)
-    (hr : L.Large r g M) : (L.game r hr.1).Tested G C s :=
-  test h hr.1 hb lo hs hi hM hr
-
-omit [∀ s i, Nonempty (A s i)] in
 theorem common_tests {T : Account I S} {w : I → ℝ} {g M : ℝ}
     (valid : T.Valid G D.m η w C) (hg : 0 < g) (hM : 0 ≤ M) :
     ∀ᶠ r in 𝓝[>] (0:ℝ), ∀ hr : 0 < r, ∀ L : Scheme I S, L.book = T →

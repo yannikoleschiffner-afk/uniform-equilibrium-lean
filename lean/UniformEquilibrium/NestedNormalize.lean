@@ -21,10 +21,6 @@ variable {P : File I S} {d : I → S → I → ℝ} {a₀ : ℝ}
 
 namespace File
 
-theorem State.number (h : P.State D η U α H v g) {n : S → ℝ}
-    (eq : ∀ t ∈ H, v t = n t) : P.State D η U α H n g :=
-  { h with carry := fun t ht => by rw [← eq _ ht]; exact h.carry t ht }
-
 theorem Present.number (h : P.Present D η V b U α H v g) {n : S → ℝ}
     (eq : ∀ t ∈ H, v t = n t) : P.Present D η V b U α H n g :=
   { h with carry := fun t ht => by rw [← eq _ ht]; exact h.carry t ht }

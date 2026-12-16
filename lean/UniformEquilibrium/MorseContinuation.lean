@@ -52,11 +52,6 @@ theorem through_closed (hv : Continuous V) (lo hi : E) (a : ℝ) :
     IsClosed (through V lo hi a) := isClosed_Icc.inter (isClosed_le hv continuous_const)
 
 omit [Fintype I] [DecidableEq I] in
-theorem through_compact (hv : Continuous V) (lo hi : E) (a : ℝ) :
-    IsCompact (through V lo hi a) :=
-  isCompact_Icc.inter_right (isClosed_le hv continuous_const)
-
-omit [Fintype I] [DecidableEq I] in
 theorem eventually_through_subset (hv : Continuous V) (ho : IsOpen T)
     (hs : through V lo hi a ⊆ T) : ∀ᶠ b in 𝓝 a, through V lo hi b ⊆ T := by
   by_cases he : (Icc lo hi \ T).Nonempty

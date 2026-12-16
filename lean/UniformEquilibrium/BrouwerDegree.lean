@@ -1,5 +1,5 @@
-import QuittingGames.Brouwer.Core
-import QuittingGames.Brouwer.Approx
+import UniformEquilibrium.BrouwerCore
+import UniformEquilibrium.BrouwerApprox
 
 /-!
 # Brouwer degree, part 3: the degree of continuous maps and its three properties
@@ -7,8 +7,11 @@ import QuittingGames.Brouwer.Approx
 * `dsm g Ω = J (c • g) Ω` for smooth `g` and any `c > 0` with `‖c • g‖ ≥ 1` on `∂Ω` (`dsm_eq`).
 * `deg f Ω = dsm g Ω` for any smooth `g` with `‖g - f‖ < ‖f‖` on `∂Ω` (`deg_eq`); such `g` exist when
   `f` is continuous and nonzero on the compact set `∂Ω`.
-* `deg_normalization`, `deg_additivity`, `deg_homotopy`: the three properties of
-  `QG.DegreeTheory`, for admissible data.
+* `deg_normalization`, `deg_additivity`, `deg_homotopy`: the three properties of the degree,
+  for admissible data.
+
+Copied from the library QuittingGames (the proof for quitting games), with the namespace changed from
+`QG.Brouwer` to `UE.Brouwer`, so that the two projects do not declare the same names.
 -/
 
 open MeasureTheory Set Filter Topology Metric
@@ -16,7 +19,7 @@ open scoped ContDiff
 
 noncomputable section
 
-namespace QG.Brouwer
+namespace UE.Brouwer
 
 variable {n : ℕ}
 
@@ -230,4 +233,4 @@ theorem deg_homotopy (h : ℝ → (Fin n → ℝ) → Fin n → ℝ) (Ω : Set (
   exact J_homotopy (H := fun q => (2 / m) • H q) (hH.const_smul (2 / m)) hΩ hb
     (fun t ht x hx => hHK (t, x) ⟨ht, hx⟩)
 
-end QG.Brouwer
+end UE.Brouwer

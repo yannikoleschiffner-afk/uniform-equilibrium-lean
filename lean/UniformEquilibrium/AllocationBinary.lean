@@ -17,6 +17,7 @@ variable {H R : Finset S} {w e : I → ℝ} {B : Block D η c V H R a w u}
 
 namespace Block
 
+omit [∀ s i, Nonempty (A s i)] in
 theorem Rect.confined (h : B.Rect s e M) : G.confines s M u :=
   fun x hx i d => (h.best x hx i d).mpr
 
@@ -24,6 +25,7 @@ theorem Rect.one (h : B.Rect s e M) : ind (G.ordinary s u) (G.group s M u) = 1 :
   obtain ⟨hi,hv⟩ := rectangle_index (G.ordinary_continuous s u) h.ne h.best
   rw [group, Set.inter_eq_self_of_subset_right hi.1,hv]
 
+omit [∀ s i, Nonempty (A s i)] in
 theorem Family.strict (h : B.Family s e J) :
     ∀ x ∈ G.rest s (G.groups s J) u, V s (G.output u x) < a := by
   intro x hx

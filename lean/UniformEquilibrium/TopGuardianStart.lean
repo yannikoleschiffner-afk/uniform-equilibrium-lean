@@ -1,7 +1,7 @@
 import UniformEquilibrium.TopGuardianBoundary
 import UniformEquilibrium.BranchPending
 
-/-! A type-two arrival at the initial phase must be entirely pending.
+/-! A guardian arrival at the initial phase must be entirely pending.
 If all its members were on single branches, their row counts would
 dominate the upper indices and the arrival would persist above the event. -/
 noncomputable section

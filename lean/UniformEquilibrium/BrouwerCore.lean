@@ -4,7 +4,7 @@ import Mathlib
 # Brouwer degree, part 1: Heinz's integral and smooth homotopy invariance
 
 Mathlib has no Brouwer degree, so we build the part the proof needs. Everything lives on
-`Fin n → ℝ` (sup norm, Lebesgue measure), which is `QG.Vec n`.
+`Fin n → ℝ` (sup norm, Lebesgue measure), which is `UE.Index.Vec n`.
 
 * `bump n`: a smooth bump, `0` outside the ball of radius `1/2`, with integral `1`.
 * `J F Ω = ∫_Ω φ(F x) · det DF(x) dx` (Heinz's formula with target value `0`).
@@ -16,6 +16,9 @@ Proof of `J_homotopy`. Let `ω = φ · vol` (an `n`-form on `ℝⁿ`) and `β = 
 derivative is `H^*(dω) = 0`, since `dω` is an `(n+1)`-form on `ℝⁿ`. Evaluating `dβ = 0` on
 `(∂_t, ∂_1, …, ∂_n)` gives `∂_t (φ(H) det D_x H) = ∑_k ± ∂_{x_k}(…)`; the right side has compact
 support in `x`, so its integral over `x` vanishes, and `t ↦ J(H_t, Ω)` is constant.
+
+Copied from the library QuittingGames (the proof for quitting games), with the namespace changed from
+`QG.Brouwer` to `UE.Brouwer`, so that the two projects do not declare the same names.
 -/
 
 open MeasureTheory Set Filter Topology Metric
@@ -23,7 +26,7 @@ open scoped ContDiff
 
 noncomputable section
 
-namespace QG.Brouwer
+namespace UE.Brouwer
 
 variable {n : ℕ}
 
@@ -305,4 +308,4 @@ theorem J_homotopy {H : ℝ × (Fin n → ℝ) → Fin n → ℝ} (hH : ContDiff
     hfr _ ⟨Real.smoothTransition.nonneg t, Real.smoothTransition.le_one t⟩ x hx
   simpa [Real.smoothTransition.zero, Real.smoothTransition.one] using h
 
-end QG.Brouwer
+end UE.Brouwer

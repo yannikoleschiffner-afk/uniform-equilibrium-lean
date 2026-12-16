@@ -79,11 +79,6 @@ theorem exclusion (hs : s ∈ C) (hx : x ∈ eqSet (G.ordinary s u)) (stay : G.S
   rw [hw]
   exact sub_nonpos.mpr (((B.inputs.box B.land.small.1.le t) i).2)
 
-theorem no_joint_exit (hs : s ∈ C) (hx : x ∈ eqSet (G.ordinary s u)) (stay : G.Stays H x)
-    (down : Down D η V s w e) (ex : G.MinimalExit C x a J q ρ) (size : 1 < J.card) : False := by
-  refine B.exclusion hs hx stay down ex fun i eq => ?_
-  simp [eq] at size
-
 #print axioms exclusion
 end Block
 end UE.Game

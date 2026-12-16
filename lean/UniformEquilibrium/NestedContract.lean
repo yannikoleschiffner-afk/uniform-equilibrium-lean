@@ -14,8 +14,6 @@ variable {G : Game A} {s : S} {C B : Finset S} {η c b : ℝ} {D : G.Data}
     {u : S → I → ℝ} {a : Joint A s} {J : Finset I} {q : ℝ} {ρ : Law S}
 
 namespace Device
-local instance {T : Type} [Fintype T] : MetricSpace (Law T) :=
-  MetricSpace.induced Law.mass mass_injective inferInstance
 variable [∀ s i, Nonempty (A s i)] {P : Type} [MetricSpace P]
 variable {E T : P → Device I S} {k : I}
 

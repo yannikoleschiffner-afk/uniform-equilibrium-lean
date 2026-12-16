@@ -28,11 +28,6 @@ namespace Wall
 variable (W : Wall G C s M)
 include W
 
-omit [∀ s i, Nonempty (A s i)] in
-theorem local_eq : localSet T G s M = T.Z G C s ∩ rectangle M := by
-  ext x
-  exact ⟨fun hx => ⟨⟨hx.1,hazard_zero (W.stays hx.2)⟩,hx.2⟩,fun hx => ⟨hx.1.1,hx.2⟩⟩
-
 theorem stability (h : T.Sound D.m η α C) (loss : T.Loss G C s) (hs : s ∈ C)
     (p : Bool) (z : Mix A s) (hz : p = true → Allowed G D.m (ceiling α η) s M z) :
     Isolated (T.score G s) (localSet T G s M) ∧
@@ -110,7 +105,6 @@ theorem exists_allowed (h : T.Sound D.m η α C) (loss : T.Loss G C s) (hs : s �
     unfold Protect at hp
     rwa [ctrl.baseline_eq hm' hy',neg_zero] at hp
   exact ⟨x,hx,fun k h1 h2 => (hk ⟨k,h1,h2⟩).elim⟩
-
 
 omit W [Fintype I] [DecidableEq I] [Fintype S] [∀ s i, Nonempty (A s i)] in
 theorem single_mass {i : I} (hx : x ∈ rectangle M) (hz : z ∈ rectangle M)
