@@ -19,8 +19,9 @@
 Supplementary material for the paper **Uniform equilibrium in finite stochastic games** by Yannik Ole Schiffner: a
 Lean 4 formalization of its main theorem, and scripts that replay the proof in an external checker.
 
-- Archived release: https://doi.org/10.5281/zenodo.25130585 (Zenodo, version 1, 12 December 2026). The code here has
-  been tidied since; see [Changes since version 1](#changes-since-version-1).
+- Archived on Zenodo: the code here is version 1.1 of 16 December 2026 (https://doi.org/10.5281/zenodo.25285193), and
+  the paper refers to version 1 of 12 December 2026 (https://doi.org/10.5281/zenodo.25130585); see
+  [Changes since version 1](#changes-since-version-1).
 - Paper: preprint, 12 December 2026.
 - Code license: Apache-2.0.
 
@@ -119,8 +120,9 @@ This README's additions, `LICENSE`, `.gitignore`, `.gitattributes`, `CITATION.cf
 
 ## Changes since version 1
 
-Version 1 of the Zenodo record is commit
-[878e6e4](https://github.com/yannikoleschiffner-afk/uniform-equilibrium-lean/tree/878e6e4), up to line endings. The main
+On Zenodo, version 1 is commit [878e6e4](https://github.com/yannikoleschiffner-afk/uniform-equilibrium-lean/tree/878e6e4),
+up to line endings, and version 1.1 has the code of commit
+[78ea43e](https://github.com/yannikoleschiffner-afk/uniform-equilibrium-lean/tree/78ea43e). The main
 theorems, the definitions in their statements and the files in `uniform-equilibrium/` have not changed since then. In
 the library,
 
@@ -219,9 +221,9 @@ under "Cite this repository". For the archived code:
   author    = {Schiffner, Yannik Ole},
   title     = {Lean 4 formalization for ``Uniform equilibrium in finite stochastic games''},
   year      = {2026},
-  version   = {1},
+  version   = {1.1},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25130585},
-  url       = {https://doi.org/10.5281/zenodo.25130585}
+  doi       = {10.5281/zenodo.25285193},
+  url       = {https://doi.org/10.5281/zenodo.25285193}
 }
 ```

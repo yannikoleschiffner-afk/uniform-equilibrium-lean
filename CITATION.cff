@@ -17,19 +17,22 @@ authors:
   - family-names: Schiffner
     given-names: Yannik Ole
     affiliation: National University of Singapore
-version: "1"
-date-released: 2026-12-12
-doi: 10.5281/zenodo.25130585
+version: "1.1"
+date-released: 2026-12-16
+doi: 10.5281/zenodo.25285193
 identifiers:
   - type: doi
+    value: 10.5281/zenodo.25285193
+    description: Zenodo record of version 1.1
+  - type: doi
     value: 10.5281/zenodo.25130585
-    description: Zenodo record of version 1
+    description: Zenodo record of version 1, to which the paper refers
   - type: doi
     value: 10.5281/zenodo.25130584
     description: Zenodo concept DOI, which resolves to the latest version
 license: Apache-2.0
 repository-code: "https://github.com/yannikoleschiffner-afk/uniform-equilibrium-lean"
-url: "https://doi.org/10.5281/zenodo.25130585"
+url: "https://doi.org/10.5281/zenodo.25285193"
 keywords:
   - Lean 4
   - Mathlib
